@@ -1,0 +1,80 @@
+== mult common: per-segment P at [3, 10, 14, 20, 30] (6 trials each)
+   AB219 [1.0, 0.83, 0.83, 1.0, 1.0]
+   AB328 [0.0, 0.0, 0.0, 0.83, 1.0]
+   AB730 [0.0, 0.0, 0.0, 0.67, 1.0]
+   ABRext [0.0, 0.0, 0.0, 0.83, 1.0]
+   CD [0.0, 0.0, 0.17, 1.0, 1.0]
+  pooled rho* 22.13
+  leave out AB219 rho* 23.52
+  leave out AB328 rho* 21.69
+  leave out AB730 rho* 19.82
+  leave out ABRext rho* 21.69
+  leave out CD rho* 23.52
+  windows (d) by segment:
+       min  median   max
+seg                    
+0    14.0    14.0  14.0
+1    14.0    14.0  14.0
+2     8.1    11.4  14.0
+3    14.0    14.0  14.0
+4    14.0    14.0  14.0
+== mult level: per-segment P at [3, 10, 14, 20, 30] (6 trials each)
+   AB219 [0.0, 0.0, 0.33, 1.0, 1.0]
+   AB328 [0.0, 0.0, 0.17, 1.0, 1.0]
+   AB730 [0.0, 0.0, 0.0, 0.67, 1.0]
+   ABRext [0.5, 0.67, 0.83, 1.0, 1.0]
+   CD [0.0, 0.0, 0.33, 1.0, 1.0]
+  pooled rho* 19.61
+  leave out AB219 rho* 19.8
+  leave out AB328 rho* 19.78
+  leave out AB730 rho* 18.81
+  leave out ABRext rho* 19.83
+  leave out CD rho* 19.8
+  windows (d) by segment:
+       min  median   max
+seg                    
+0    14.0    14.0  14.0
+1    14.0    14.0  14.0
+2     8.1    11.4  14.0
+3    14.0    14.0  14.0
+4    14.0    14.0  14.0
+== add common: per-segment P at [3, 10, 14, 20, 30] (6 trials each)
+   AB219 [1.0, 1.0, 1.0, 1.0, 1.0]
+   AB328 [0.0, 0.67, 0.67, 0.67, 1.0]
+   AB730 [0.0, 0.67, 0.67, 0.67, 0.83]
+   ABRext [0.17, 0.83, 0.83, 1.0, 0.83]
+   CD [0.33, 1.0, 1.0, 1.0, 1.0]
+  pooled rho* 24.49
+  leave out AB219 rho* 27.66
+  leave out AB328 rho* 17.34
+  leave out AB730 rho* 17.34
+  leave out ABRext rho* 24.83
+  leave out CD rho* 27.66
+  windows (d) by segment:
+       min  median   max
+seg                    
+0    14.0    14.0  14.0
+1    14.0    14.0  14.0
+2     8.1    11.4  14.0
+3    14.0    14.0  14.0
+4    14.0    14.0  14.0
+== add level: per-segment P at [3, 10, 14, 20, 30] (6 trials each)
+   AB219 [0.83, 1.0, 1.0, 1.0, 1.0]
+   AB328 [0.33, 1.0, 1.0, 1.0, 1.0]
+   AB730 [0.5, 1.0, 1.0, 1.0, 1.0]
+   ABRext [1.0, 1.0, 1.0, 1.0, 1.0]
+   CD [0.83, 1.0, 1.0, 1.0, 1.0]
+  pooled rho* 4.65
+  leave out AB219 rho* 4.83
+  leave out AB328 rho* 4.67
+  leave out AB730 rho* 4.08
+  leave out ABRext rho* 4.86
+  leave out CD rho* 4.83
+  windows (d) by segment:
+       min  median   max
+seg                    
+0    14.0    14.0  14.0
+1    14.0    14.0  14.0
+2     8.1    11.4  14.0
+3    14.0    14.0  14.0
+4    14.0    14.0  14.0

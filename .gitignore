@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pkl
+fw/build/
+data/raw/
+fw/src_tag/

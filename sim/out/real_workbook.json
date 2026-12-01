@@ -1,0 +1,146 @@
+{
+ "s1": {
+  "usable_days": 5.62,
+  "scale_days": 2.03,
+  "results": {
+   "zscore": {
+    "V_A1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_B1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_C1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   },
+   "cusum_raw": {
+    "V_A1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_B1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_C1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   },
+   "common": {
+    "V_A1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_B1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_C1": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   }
+  }
+ },
+ "s2": {
+  "usable_days": 5.62,
+  "scale_days": 2.04,
+  "results": {
+   "zscore": {
+    "V_A2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 1
+    },
+    "V_B2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 1
+    },
+    "V_C2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 1
+    }
+   },
+   "cusum_raw": {
+    "V_A2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_B2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_C2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   },
+   "common": {
+    "V_A2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_B2": {
+     "alarm_in_window": true,
+     "alarms_before_window": 0
+    },
+    "V_C2": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   }
+  }
+ },
+ "s3": {
+  "usable_days": 4.99,
+  "scale_days": 1.41,
+  "results": {
+   "zscore": {
+    "V_A3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_B3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_C3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   },
+   "cusum_raw": {
+    "V_A3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_B3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_C3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   },
+   "common": {
+    "V_A3": {
+     "alarm_in_window": true,
+     "alarms_before_window": 0
+    },
+    "V_B3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    },
+    "V_C3": {
+     "alarm_in_window": false,
+     "alarms_before_window": 0
+    }
+   }
+  }
+ }
+}

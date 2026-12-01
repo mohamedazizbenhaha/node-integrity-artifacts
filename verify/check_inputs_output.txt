@@ -1,0 +1,16 @@
+FlowABC 1 C blocks raw 3890 proc 3890 max abs diff mV 0.005
+FlowABC 2 A blocks raw 3890 proc 3890 max abs diff mV 0.005
+FlowABC 2 B blocks raw 3890 proc 3890 max abs diff mV 0.005
+FlowABC 2 C blocks raw 3890 proc 3890 max abs diff mV 0.005
+FlowABC 3 A blocks raw 3890 proc 3890 max abs diff mV 0.005
+FlowABC 3 B blocks raw 3890 proc 3890 max abs diff mV 0.005
+FlowABC 3 C blocks raw 3890 proc 3890 max abs diff mV 0.005
+FlowDEF 1 D blocks raw 2024 proc 2024 max abs diff mV 0.005
+FlowDEF 1 E blocks raw 2024 proc 2024 max abs diff mV 0.005
+FlowDEF 1 F blocks raw 2024 proc 2024 max abs diff mV 0.00497
+FlowDEF 2 D blocks raw 2024 proc 2024 max abs diff mV 0.005
+FlowDEF 2 E blocks raw 2024 proc 2024 max abs diff mV 0.005
+FlowDEF 2 F blocks raw 2024 proc 2024 max abs diff mV 0.005
+FlowDEF 3 D blocks raw 2024 proc 2024 max abs diff mV 0.005
+FlowDEF 3 E blocks raw 2024 proc 2024 max abs diff mV 0.005
+FlowDEF 3 F blocks raw 2024 proc 2024 max abs diff mV 0.005

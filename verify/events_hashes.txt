@@ -1,0 +1,7 @@
+# SHA-256 of verify/EVENTS-PLAN.md, recorded 2026-11-27T20:25:10 before any run of the plan
+whole file  b34b4619542abe5ae3f205df35fb9b6eb373d733087b8c28259a993ea6e4778a
+part A text (start of file to the line before "## B.")  362c7e798c7ea9db296f3c44f7960440125f014d07e93cd35f09e7147554afed
+part B text ("## B." to the line before "## C.")  e33240663981accbc694d9da3e9b44e6d069ce1389eb5e6c1f3569bd4cf7d7ed
+part C text ("## C." to end)  1df8e3ff61e04a6e74c5f3f4d41b82a57efd0b8e4795bebf454059c5494e2633
+# check after the runs: parts A, B and C (C taken up to the "## Later sections" heading) hash to the values above, unchanged;
+# the whole-file hash differs only because the labelled later sections L1-L3 were appended

@@ -1,0 +1,28 @@
+      seg  block  cycles  span  slope  se_ols  se_boot  resid_sd
+0   AB219      6      19  55.8  0.339   0.264    0.276    21.217
+1   AB328      6      28  65.2 -0.339   0.252    0.267    27.810
+2   AB730      8      20  30.2  0.916   0.459    0.434    17.923
+3  ABRext      6      26  74.0  0.833   0.294    0.251    31.700
+4  ABRext      7      15  80.0  0.450   0.230    0.206    22.092
+5  ABRext      9      41  90.1 -0.163   0.105    0.137    16.331
+6      CD      6      51  96.0  0.366   0.082    0.091    17.622
+max |slope diff| vs repo table (%/day): 1.1102230246251565e-16
+pooled sigma_delta uncorrected 0.390 corrected 0.344 %/day (0.76 delta) using bootstrap se (repo choice)
+pooled sigma_delta uncorrected 0.390 corrected 0.341 %/day (0.76 delta) using analytic OLS se
+bootstrap-over-blocks 95% interval (corrected): [0.173 0.464]
+leave out AB219 6 : corrected 0.367
+leave out AB328 6 : corrected 0.367
+leave out AB730 8 : corrected 0.29
+leave out ABRext 6 : corrected 0.293
+leave out ABRext 7 : corrected 0.353
+leave out ABRext 9 : corrected 0.371
+leave out CD 6 : corrected 0.357
+signed mean slope 0.343 median |slope| 0.366
+
+wander (sd of log-ratio to peer median about run median, %), within clean runs >=12 h
+FlowABC stage 1 runs 17 sd10 9.9  sd60 10.0
+FlowABC stage 2 runs 14 sd10 8.4  sd60 8.4
+FlowABC stage 3 runs 11 sd10 11.8  sd60 11.6
+FlowDEF stage 1 runs 8 sd10 18.2  sd60 18.2
+FlowDEF stage 2 runs 7 sd10 17.2  sd60 17.2
+FlowDEF stage 3 runs 6 sd10 13.9  sd60 13.8

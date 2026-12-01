@@ -1,0 +1,101 @@
+# Simulator parameters for the node-integrity study.
+# Every entry: value, range (or sweep levels), source. Source = citation key and note, or `fit`
+# (no measurement yet: a placeholder, swept, reported as an assumption), or `derived` (computed from
+# sourced values, the computation is in the note), or `design` (a choice of the experiment or detector,
+# fixed before any result was seen). The code reads nothing from elsewhere.
+#
+# "project notes" in a source field refer to background notes that are not part of this bundle.
+
+timing:
+  dt_s:            {value: 22,  source: "derived: node cycle 0.34 s x 3 probes + 1.0 s x 8 inputs + 13 s pause (project notes)"}
+  block_samples:   {value: 27,  source: "derived: 10-min field exchange period (project notes) / 22 s = 27 samples (594 s)"}
+  run_days:        {value: 60,  source: "design: the declared design"}
+  train_days:      {value: 14,  source: "design: the declared design (days 0-14 training and calibration of every detector)"}
+  onset_days:      {value: [21, 45], source: "design: the declared design (onset uniform in days 21-45)"}
+  detect_window_days: {value: 14, source: "design: the declared design (detection probability within 14 days)"}
+
+cell:
+  R_ext_ohm:       {value: 1000, source: "ref-42cells p.6 (project notes)"}
+  R_int_ohm:       {value: 680, range: [500, 1100], source: "derived from the 42-cell study Fig. 6 and averages (project notes)"}
+  ohmic_share:     {value: 0.5, sweep: [0.2, 0.5, 0.8], source: "fit (polarisation of the pilot replaces it)"}
+  V_ref_V:         {value: 0.135, range: [0.11, 0.16], source: "project notes: voltage on 1 kOhm 0.11-0.16 V (the 42-cell study Fig. 6; He et al. 2008; Scott et al. 2007); centre of the range"}
+  E_ref_note:      {value: "E_ref = V_ref (R_ext + R_int)/R_ext = 0.227 V at S_ref, pH 7, 22 C, kappa_0", source: "derived; consistent with the 0.23 V lower bound of OCV (project notes)"}
+  S_ref_mgCOD_L:   {value: 100, source: "design: reference substrate at which the Monod factor is normalised to 1 (mid of background plus additions, project notes)"}
+  K_S_mgCOD_L:     {value: 150, sweep: [75, 150, 300], source: "fit: placeholder of the design simulation (project notes), pilot staircase replaces it"}
+  unit_spread:     {value: 0.13, source: "ref-42cells p.8, 12.7 % over 42 cells, rounded (project notes)"}
+  nernst_slope_V_per_pH: {value: 0.007, source: "project notes: anode ~66, cathode ~59 mV/pH, net +7 mV/pH on the cell voltage"}
+  pH0:             {value: 7.0, source: "He et al. 2008: anode optimum near 7 (project notes)"}
+  fpH_width:       {value: 0.10, sweep: [0.05, 0.10, 0.20], source: "fit: quadratic loss 1 - w (pH - 7)^2 around the optimum; width unmeasured (project notes)"}
+  Q10:             {value: 1.5, range: [1.1, 2.0], source: "project notes (1.1-2.0 cell level, 1.8 acetate biofilm; 1.5 central)"}
+  T_ref_C:         {value: 22, source: "project notes (bench at 22 C)"}
+  kappa0_mS_cm:    {value: 1.6, source: "project notes: a field site 1.18-2.0 mS/cm, centre used as reference of the ohmic term"}
+  tau_resp_min:    {value: 20, sweep: [5, 20, 60], source: "fit: anodic response time constant (T13, response and recovery time constants, unmeasured)"}
+  tau_consume_h:   {value: 48, sweep: [24, 48, 120], source: "fit: first-order consumption dS/dt = -S/tau; 48 h gives ~10 % loss per 5 h step interval, the boundary of the schedule rule (project notes)"}
+
+water:
+  background_mgCOD_L: {value: [20, 80], source: "project notes (background per batch, uniform)"}
+  kappa_batch_mS_cm:  {value: [1.18, 2.0], source: "project notes (a field site range, uniform per batch)"}
+  kappa_per_mgCOD:    {value: 0.0014, source: "derived: 400 mg COD/L of acetate raises conductivity ~0.56 mS/cm (project notes); also design simulation"}
+  DO_mg_L:            {value: [0.05, 0.28], source: "project notes (a field site DO range, uniform per batch; no effect on the cell in the model)"}
+  probe_noise:        {value: {pH: 0.05, kappa: 0.02, T: 0.3, DO: 0.02}, source: "fit: design simulation values (project notes); probe calibration replaces them"}
+  tau_T_h:            {value: 1.0, source: "design: first-order settling of temperature after a fill at a new level (bath); pH and conductivity set before the fill, immediate"}
+
+schedule:
+  slots_h:          {value: [8, 13, 18], source: "project notes (operator slots 08:00, 13:00, 18:00)"}
+  steps_per_period: {value: 6, source: "project notes"}
+  settle_slots:     {value: 1, source: "project notes (settle_slots = 1 [P])"}
+  periods_per_batch: {value: 3, source: "project notes"}
+  doses_mgCOD_L:    {value: [0, 12.5, 25, 50], source: "project notes (dose levels, sham and the geometric ladder 12.5-25-50)"}
+  pH_levels:        {value: [6.5, 7.5, 8.5], source: "project notes"}
+  salt_offset_mS_cm: {value: [0, 1.5, 3.0], source: "project notes"}
+  T_levels_C:       {value: [15, 22, 30], source: "project notes (temperature levels)"}
+  cap_mgCOD_L:      {value: 200, source: "project notes (cap_mg_cod_l [P] 200)"}
+  still_context:    {value: {pH: 7.5, salt: 0.0, T: 22}, source: "design: still regime holds the mid context (project notes, bridge context), fills every period, no doses"}
+
+drift:
+  delta_per_day:    {value: 0.0045, grid: [0, 0.5, 1, 2], source: "salvianResilienceAnodicBiofilm2024 pp.3-4: response at fixed load moved 12-15 % in a month (project notes); corbellaMFCbasedBiosensorDomestic2019 pp.3-7: recalibration after ~50 days (project notes). Grid in multiples of the value"}
+  sign:             {value: -1, source: "salvianResilienceAnodicBiofilm2024 (project notes): ageing lowers the response; cathode fouling raises R_ohm"}
+  fouling_fraction: {value: 0.5, source: "fit: share of the voltage drift carried by ohmic growth g_i (rest by the response factor d_i); no measurement separates them"}
+  unshared_spread:  {value: 0.25, grid: [0.1, 0.25, 0.5], source: "fit: no source; the first measurement campaign is to measure it (the declared design)"}
+  rate_variability: {value: 0.5, sweep: [0, 0.25, 0.5, 1.0], source: "fit: relative sd of the shared drift rate over time (Ornstein-Uhlenbeck). Salvian 12-15 %/month and Corbella's degradation after ~50 days show a rate that is neither zero nor constant; its variability is unmeasured. Fixed before any run"}
+  rate_corr_days:   {value: 7, sweep: [3, 7, 14], source: "fit: correlation time of drift-rate changes (weekly polarisation cadence, project notes); unmeasured"}
+
+noise:
+  sigma_frac:       {value: 0.02, grid: [0.5, 1, 2], source: "fit: 2 % of baseline per sample, design simulation (project notes); first operation-mode run replaces it. Grid in multiples"}
+  phi:              {value: 0.5, grid: [0, 0.5], source: "fit: AR(1) colour of the measurement noise"}
+  quant_V:          {value: 3.125e-5, source: "ti2024ads1115 via the converter data sheet: gain 4, +-1.024 V, 31.25 uV per step (project notes)"}
+  crosstalk:        {value: 0.0, sweep: [0, 0.01, 0.03], source: "fit: shared-ground coupling (project notes), measured on pilot day 1; sweep up to ~1/3 of the lowest dose response"}
+
+attacks:
+  ramp_ratio:       {value: [0.25, 0.5, 1, 1.5, 2, 3, 5, 10], source: "design: the declared design (rho/delta), rho in V/day = ratio x delta x V_ref"}
+  bias_sd:          {value: [0.5, 1, 2, 4], source: "design: the declared design (x residual sd of the 10-min block mean)"}
+  replay_window_h:  {value: [1, 6, 24], source: "design: the declared design"}
+  replay_lag_d:     {value: [1, 7], source: "design: the declared design"}
+
+detectors:
+  cusum_k:          {value: 0.5, source: "design: Page's two-sided CUSUM, reference value half a standard deviation (textbook choice for a one-sd shift; project notes)"}
+  arl0_days:        {value: 30, source: "design: the declared design (mean time to a false alarm 30 days per reactor)"}
+  zscore_window_h:  {value: 24, source: "design: rolling window of one day for the raw z-score baseline"}
+  holt_level_days:  {value: 1.0, source: "design: drift tracker shared by the residual detectors (level time constant); fixed before any run"}
+  holt_trend_days:  {value: 3.0, source: "design: drift tracker trend time constant; fixed before any run"}
+  gp_train_stride:  {value: 4, source: "design: every 4th training block (504 points) for the GP fit, for cost"}
+  pasad_lag_blocks: {value: 144, source: "design: PASAD lag of one day (aoudi2018pasad)"}
+  pasad_energy:     {value: 0.99, source: "design: signal subspace = components holding 99 % of the centred lagged-vector energy"}
+  context_window_h: {value: [1, 1], source: "design: context consistency compares the hour before an event with the second hour after it"}
+
+experiment:
+  desk_seeds:       {value: 20, source: "design: the declared design (kill criterion, 20 seeds)"}
+  clean_calib_runs: {value: 30, source: "design: clean runs for threshold calibration (desk run); the declared design asks 200 for the full grid"}
+  clean_heldout_runs: {value: 30, source: "design: held-out clean runs to check ARL0"}
+  arl0_tolerance:   {value: [20, 45], source: "design: held-out ARL0 must fall in 20-45 days (factor 1.5 around 30)"}
+  power_target:     {value: 0.9, source: "design: the declared design (rho* = smallest rho/delta with detection probability >= 0.9)"}
+  bootstrap:        {value: 2000, source: "design: resamples over seeds"}
+  seed_base:        {value: 20261125, source: "design: fixed seed base"}
+
+variation:  # the declared design (pre-declared after desk run 1); all off in the headline and every earlier cell
+  Rint_cv:            {value: 0.0, setting: 0.10, source: "derived: a published 42-cell study, 42 cells, current CV 12.7 % and OCV CV 8.3 % (project notes): resistance part sqrt(12.7^2 - 8.3^2) ~ 9.6 %, rounded; heterogeneous setting only (with unit_spread 0)"}
+  offset_sd_frac:     {value: 0.0, setting: 0.083, source: "a published 42-cell study, OCV CV 8.3 % over 42 cells (project notes), as an additive EMF offset per reactor; heterogeneous setting only"}
+  KS_cv:              {value: 0.0, sweep: [0, 0.3, 0.6], source: "fit: no published reactor-to-reactor variation of K_S found; log-normal per reactor; heterogeneous setting"}
+  wander_logratio_sd: {value: 0.0, sweep: [0.08, 0.18], source: "Newcastle flow triplicates: sd of the log-ratio to peers within clean runs 8-18 % (the declared notes)"}
+  wander_corr_days:   {value: 1.0, source: "fit: correlation time of the slow wander (the data notes: same sd at 10-min and hourly resolution, runs of 12 h to 2.7 d)"}
+  event_response_sd:  {value: 0.0, setting: 0.39, source: "Newcastle dataset 2: A-C log-ratio jump median 37 % of the shared move (the declared notes); sd so that the median |eps_i - eps_j| = 0.37"}

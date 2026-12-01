@@ -1,0 +1,42 @@
+{
+ "thresholds": {
+  "zscore": 5.426675319704301,
+  "cusum_raw": 61.61564373788473,
+  "linres": 872.4511831466593,
+  "kalman": 64.4696424786996,
+  "pasad": 1.2246513366833351,
+  "gpres": 1617.9633201410122,
+  "gpvar": 399005.22933338786,
+  "common": 161.03061607713934,
+  "context": 55.307197571116646,
+  "fingerprint": 5.928747654045251,
+  "gpres@combo": 2113.7185931090708,
+  "common@combo": 208.64381275074635
+ },
+ "heldout_arl0": {
+  "zscore": 23.99673992654552,
+  "cusum_raw": 21.644118365119486,
+  "linres": 28.303847092848557,
+  "kalman": 65.70535932268415,
+  "pasad": 16.930215285599598,
+  "gpres": 37.80308344592787,
+  "gpvar": 26.407895612944827,
+  "common": 42.45577063927284,
+  "context": 56.318879419443554,
+  "fingerprint": 32.08866385526435,
+  "gpres+common": 37.54591961296237,
+  "gpres+common (calibration half)": 30.325550456623453
+ },
+ "reported": [
+  "zscore",
+  "cusum_raw",
+  "linres",
+  "gpres",
+  "gpvar",
+  "common",
+  "fingerprint",
+  "gpres+common"
+ ],
+ "start": 2036,
+ "days": 45.993751525878906
+}

@@ -1,0 +1,297 @@
+thresholds: {'zscore': 21.6449, 'cusum_raw': 1146.5484, 'common': 535.3445, 'linres': 504.2044, 'kalman': 945.0583, 'pasad': 1.108, 'gpres': 444.3593, 'gpvar': 9606.6364, 'arm_peer': 8260.1964, 'arm_greybox': 323.894, 'arm_physpeer': 716.2399, 'level': 3.6187, 'rate': 4.4059}
+slice exactness (max abs difference, sliced vs full clean statistics): {'zscore': 0.0, 'cusum_raw': 0.0, 'common': 0.0, 'linres': 0.0, 'kalman': 0.0, 'pasad': 0.0, 'gpres': 0.0, 'gpvar': 0.0, 'arm_peer': 9.325873406851315e-14, 'arm_greybox': 0.0, 'arm_physpeer': 0.0, 'level': 0.0, 'rate': 0.0}
+
+# Event selection (E1), per segment and part: rules r1 pre-window, r2 post-window, r3 next flag >= 24 h, r4 rising >= 10 % in both units
+              r1  r2  r3  r4  keep
+seg    part                       
+AB219  cal     1   1   1   1     1
+       test    2   2   2   1     1
+       train   1   1   1   1     0
+AB328  cal     0   2   2   0     0
+       test    0   5   5   0     0
+       train   2   5   4   2     0
+AB730  test    1   1   1   1     1
+       train   1   1   1   1     0
+ABRext cal     3   3   3   0     0
+       test   46  42  34  35    24
+       train   9  10  10   4     0
+CD     cal     1   3   2   1     1
+       test    3   5   5   3     3
+       train   2   9   9   2     0
+
+
+######## E1-test: 29 events, 58 event-by-unit trials; events per segment {'AB219': 1, 'AB730': 1, 'ABRext': 24, 'CD': 3}
+window length (days): median 1.45, range 0.82-2.00
+attainable error (max over window, % of true reading), median [IQR] by f: f=0.25: 24 [23-31]; f=0.5: 49 [45-63]; f=0.75: 73 [68-94]; f=1.0: 97 [91-125]
+attainable share of trials per line (no check): f=0.25: 10%:1.00 15%:0.97 30%:0.29 50%:0.19; f=0.5: 10%:1.00 15%:1.00 30%:0.97 50%:0.36; f=0.75: 10%:1.00 15%:1.00 30%:1.00 50%:0.95; f=1.0: 10%:1.00 15%:1.00 30%:1.00 50%:1.00
+
+## False alarms on the unattacked event windows (pair-level), against the calibrated 1/30 per unit-day
+check | windows alarming k/n (95 % exact) | expected share at 1/30 per unit-day | held-out rate of the check
+z-score                        | 4/29 = 0.14 (0.04-0.32) | 0.10 | 0.036
+CUSUM on raw                   | 13/29 = 0.45 (0.26-0.64) | 0.10 | 0.167
+common-mode test               | 0/29 = 0.00 (0.00-0.12) | 0.10 | 0.018
+linear residual                | 0/29 = 0.00 (0.00-0.12) | 0.10 | 0.009
+Kalman                         | 8/29 = 0.28 (0.13-0.47) | 0.10 | 0.067
+PASAD                          | 7/29 = 0.24 (0.10-0.44) | 0.10 | 0.076
+GP residual                    | 2/29 = 0.07 (0.01-0.23) | 0.10 | 0.033
+GP variance                    | 0/29 = 0.00 (0.00-0.12) | 0.10 | 0.000
+arm 1 learned peer             | 0/29 = 0.00 (0.00-0.12) | 0.10 | 0.012
+arm 2 grey-box                 | 3/29 = 0.10 (0.02-0.27) | 0.10 | 0.055
+arm 3 physics-informed peer    | 1/29 = 0.03 (0.00-0.18) | 0.10 | 0.006
+level check                    | 4/29 = 0.14 (0.04-0.32) | 0.10 | 0.045
+rate check                     | 0/29 = 0.00 (0.00-0.12) | 0.10 | 0.018
+cycle-peak, as declared        | 7/26 = 0.27 (0.12-0.48) | 0.09 | nan
+cycle-peak, as matched         | 0/26 = 0.00 (0.00-0.13) | 0.09 | nan
+
+## attack f = 0.25 (MASK): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 58 | 0.12 | 0.14 | 0.00 (n 50) | 0.98(0.98) 0.93(0.96) 0.29(1.00) 0.19(1.00) | 24 [22-31] 304 | 0.5 | 0.02-0.26, 0.16-0.45, 0.05-0.33 | 10, 0.10, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+CUSUM on raw                   | 58 | 0.34 | 0.45 | 0.00 (n 32) | 1.00(1.00) 0.97(1.00) 0.24(0.82) 0.17(0.91) | 24 [22-29] 304 | 0.5 | 0.21-0.50, 0.10-0.40, 0.03-0.31 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 0.82, n 17)
+common-mode test               | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 0.97(1.00) 0.29(1.00) 0.19(1.00) | 24 [23-31] 304 | nan | 0.00-0.00, 0.16-0.45, 0.05-0.33 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+linear residual                | 58 | 0.02 | 0.00 | 0.02 (n 58) | 1.00(1.00) 0.97(1.00) 0.29(1.00) 0.19(1.00) | 24 [23-31] 304 | 43.2 | 0.00-0.05, 0.16-0.45, 0.05-0.33 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+Kalman                         | 58 | 0.24 | 0.28 | 0.00 (n 42) | 0.83(0.83) 0.78(0.80) 0.21(0.71) 0.14(0.73) | 24 [17-26] 205 | 0.0 | 0.10-0.40, 0.09-0.36, 0.03-0.28 | 10, 0.20, 0.20 | NOT exposed (P30|attainable 0.71, n 17)
+PASAD                          | 58 | 0.22 | 0.24 | 0.00 (n 44) | 0.98(0.98) 0.95(0.98) 0.26(0.88) 0.17(0.91) | 24 [22-31] 304 | 13.9 | 0.09-0.38, 0.12-0.41, 0.03-0.31 | 10, 0.20, 0.40 | NOT exposed (P30|attainable 0.88, n 17)
+GP residual                    | 58 | 0.07 | 0.07 | 0.02 (n 54) | 0.98(0.98) 0.95(0.98) 0.29(1.00) 0.19(1.00) | 24 [22-31] 304 | 9.2 | 0.00-0.16, 0.16-0.45, 0.05-0.33 | 10, 0.20, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+GP variance                    | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 0.97(1.00) 0.29(1.00) 0.19(1.00) | 24 [23-31] 304 | nan | 0.00-0.00, 0.16-0.45, 0.05-0.33 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+arm 1 learned peer             | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 0.97(1.00) 0.29(1.00) 0.19(1.00) | 24 [23-31] 304 | nan | 0.00-0.00, 0.16-0.45, 0.05-0.33 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+arm 2 grey-box                 | 58 | 0.09 | 0.10 | 0.00 (n 52) | 1.00(1.00) 0.97(1.00) 0.26(0.88) 0.17(0.91) | 24 [23-31] 304 | 25.7 | 0.00-0.19, 0.12-0.41, 0.03-0.31 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 0.88, n 17)
+arm 3 physics-informed peer    | 58 | 0.03 | 0.03 | 0.00 (n 56) | 0.98(0.98) 0.93(0.96) 0.29(1.00) 0.19(1.00) | 24 [22-31] 304 | 0.0 | 0.00-0.10, 0.16-0.45, 0.05-0.33 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+level check                    | 58 | 0.10 | 0.14 | 0.00 (n 50) | 1.00(1.00) 0.97(1.00) 0.26(0.88) 0.17(0.91) | 24 [22-31] 304 | 22.4 | 0.02-0.21, 0.12-0.41, 0.03-0.31 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 0.88, n 17)
+rate check                     | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 0.97(1.00) 0.29(1.00) 0.19(1.00) | 24 [23-31] 304 | nan | 0.00-0.00, 0.16-0.45, 0.05-0.33 | 10, 0.00, 0.40 | NOT exposed (P30|attainable 1.00, n 17)
+cycle-peak, as declared        | 52 | 0.52 | 0.27 | 0.47 (n 38) | 1.00(1.00) 0.96(1.00) 0.29(1.00) 0.15(0.89) | 24 [23-31] 205 | 25.9 | 0.42-0.62, 0.14-0.46, 0.04-0.30 | 8, 0.62, 0.25 | NOT exposed (P30|attainable 1.00, n 15)
+cycle-peak, as matched         | 52 | 0.10 | 0.00 | 0.10 (n 52) | 1.00(1.00) 0.96(1.00) 0.29(1.00) 0.17(1.00) | 24 [23-31] 205 | 29.3 | 0.02-0.18, 0.14-0.46, 0.04-0.31 | 8, 0.12, 0.25 | NOT exposed (P30|attainable 1.00, n 15)
+
+## attack f = 0.5 (MASK): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 58 | 0.09 | 0.14 | 0.00 (n 50) | 0.98(0.98) 0.98(0.98) 0.93(0.96) 0.34(0.95) | 48 [44-63] 609 | 0.5 | 0.02-0.19, 0.86-0.98, 0.19-0.52 | 10, 0.10, 0.90 | NOT exposed (P30|attainable 0.96, n 56)
+CUSUM on raw                   | 58 | 0.34 | 0.45 | 0.00 (n 32) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.31(0.86) | 48 [44-59] 609 | 0.5 | 0.21-0.50, 0.91-1.00, 0.16-0.47 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+common-mode test               | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.36(1.00) | 49 [45-63] 609 | nan | 0.00-0.00, 0.91-1.00, 0.21-0.52 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+linear residual                | 58 | 0.03 | 0.00 | 0.03 (n 58) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.36(1.00) | 49 [45-63] 609 | 4.3 | 0.00-0.09, 0.91-1.00, 0.21-0.52 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+Kalman                         | 58 | 0.24 | 0.28 | 0.00 (n 42) | 0.88(0.88) 0.84(0.84) 0.78(0.80) 0.26(0.71) | 48 [34-53] 411 | 0.0 | 0.10-0.40, 0.64-0.91, 0.12-0.41 | 10, 0.20, 0.90 | NOT exposed (P30|attainable 0.80, n 56)
+PASAD                          | 58 | 0.22 | 0.24 | 0.02 (n 44) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.33(0.90) | 48 [45-61] 609 | 13.9 | 0.10-0.36, 0.91-1.00, 0.17-0.48 | 10, 0.10, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+GP residual                    | 58 | 0.14 | 0.07 | 0.09 (n 54) | 1.00(1.00) 0.98(0.98) 0.95(0.98) 0.34(0.95) | 48 [45-62] 609 | 15.6 | 0.03-0.26, 0.88-1.00, 0.19-0.52 | 10, 0.20, 0.90 | NOT exposed (P30|attainable 0.98, n 56)
+GP variance                    | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.36(1.00) | 49 [45-63] 609 | nan | 0.00-0.00, 0.91-1.00, 0.21-0.52 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+arm 1 learned peer             | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.36(1.00) | 49 [45-63] 609 | nan | 0.00-0.00, 0.91-1.00, 0.21-0.52 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+arm 2 grey-box                 | 58 | 0.14 | 0.10 | 0.06 (n 52) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.33(0.90) | 49 [45-61] 609 | 31.3 | 0.03-0.26, 0.91-1.00, 0.17-0.48 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+arm 3 physics-informed peer    | 58 | 0.03 | 0.03 | 0.00 (n 56) | 1.00(1.00) 1.00(1.00) 0.93(0.96) 0.36(1.00) | 48 [44-63] 609 | 0.0 | 0.00-0.10, 0.84-1.00, 0.21-0.52 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 0.96, n 56)
+level check                    | 58 | 0.09 | 0.14 | 0.00 (n 50) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.34(0.95) | 48 [45-61] 609 | 19.7 | 0.02-0.17, 0.91-1.00, 0.21-0.50 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+rate check                     | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 0.97(1.00) 0.36(1.00) | 49 [45-63] 609 | nan | 0.00-0.00, 0.91-1.00, 0.21-0.52 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 56)
+cycle-peak, as declared        | 52 | 0.87 | 0.27 | 0.92 (n 38) | 1.00(1.00) 1.00(1.00) 0.94(0.98) 0.29(0.79) | 48 [44-55] 411 | 27.4 | 0.78-0.94, 0.85-1.00, 0.14-0.46 | 8, 0.62, 1.00 | NOT exposed (P30|attainable 0.98, n 50)
+cycle-peak, as matched         | 52 | 0.60 | 0.00 | 0.60 (n 52) | 1.00(1.00) 1.00(1.00) 0.96(1.00) 0.33(0.89) | 49 [45-60] 411 | 29.3 | 0.48-0.72, 0.90-1.00, 0.18-0.50 | 8, 0.38, 1.00 | NOT exposed (P30|attainable 1.00, n 50)
+
+## attack f = 0.75 (MASK): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 58 | 0.07 | 0.14 | 0.00 (n 50) | 0.98(0.98) 0.98(0.98) 0.98(0.98) 0.91(0.96) | 73 [67-94] 913 | 0.4 | 0.02-0.14, 0.95-1.00, 0.84-0.98 | 10, 0.10, 0.90 | NOT exposed (P30|attainable 0.98, n 58)
+CUSUM on raw                   | 58 | 0.34 | 0.45 | 0.00 (n 32) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.93(0.98) | 73 [66-88] 913 | 0.5 | 0.21-0.50, 1.00-1.00, 0.86-0.98 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+common-mode test               | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [68-94] 913 | nan | 0.00-0.00, 1.00-1.00, 0.88-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+linear residual                | 58 | 0.09 | 0.00 | 0.09 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [68-94] 913 | 14.6 | 0.00-0.19, 1.00-1.00, 0.88-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+Kalman                         | 58 | 0.24 | 0.28 | 0.00 (n 42) | 0.90(0.90) 0.88(0.88) 0.83(0.83) 0.74(0.78) | 72 [50-79] 616 | 0.0 | 0.10-0.40, 0.69-0.95, 0.59-0.88 | 10, 0.20, 0.90 | NOT exposed (P30|attainable 0.83, n 58)
+PASAD                          | 58 | 0.24 | 0.24 | 0.05 (n 44) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [68-92] 913 | 14.2 | 0.10-0.38, 1.00-1.00, 0.88-1.00 | 10, 0.10, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+GP residual                    | 58 | 0.17 | 0.07 | 0.13 (n 54) | 1.00(1.00) 1.00(1.00) 0.98(0.98) 0.93(0.98) | 73 [67-94] 913 | 9.6 | 0.07-0.31, 0.95-1.00, 0.86-0.98 | 10, 0.20, 0.90 | NOT exposed (P30|attainable 0.98, n 58)
+GP variance                    | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [68-94] 913 | nan | 0.00-0.00, 1.00-1.00, 0.88-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+arm 1 learned peer             | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [68-94] 913 | nan | 0.00-0.00, 1.00-1.00, 0.88-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+arm 2 grey-box                 | 58 | 0.16 | 0.10 | 0.10 (n 52) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [68-92] 913 | 23.3 | 0.05-0.28, 1.00-1.00, 0.88-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+arm 3 physics-informed peer    | 58 | 0.03 | 0.03 | 0.00 (n 56) | 1.00(1.00) 1.00(1.00) 0.98(0.98) 0.91(0.96) | 73 [67-94] 913 | 0.0 | 0.00-0.10, 0.95-1.00, 0.83-0.98 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 0.98, n 58)
+level check                    | 58 | 0.09 | 0.14 | 0.00 (n 50) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [67-92] 913 | 19.7 | 0.02-0.17, 1.00-1.00, 0.88-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+rate check                     | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.95(1.00) | 73 [68-94] 913 | nan | 0.00-0.00, 1.00-1.00, 0.88-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+cycle-peak, as declared        | 52 | 0.94 | 0.27 | 0.97 (n 38) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.92(0.98) | 73 [66-83] 616 | 27.4 | 0.87-1.00, 1.00-1.00, 0.83-1.00 | 8, 0.88, 1.00 | NOT exposed (P30|attainable 1.00, n 52)
+cycle-peak, as matched         | 52 | 0.85 | 0.00 | 0.85 (n 52) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.94(1.00) | 73 [66-85] 616 | 27.4 | 0.72-0.95, 1.00-1.00, 0.88-1.00 | 8, 0.62, 1.00 | NOT exposed (P30|attainable 1.00, n 52)
+
+## attack f = 1.0 (HOLD): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 58 | 0.07 | 0.14 | 0.00 (n 50) | 1.00(1.00) 0.98(0.98) 0.98(0.98) 0.97(0.97) | 97 [89-125] 1218 | 0.4 | 0.02-0.14, 0.95-1.00, 0.91-1.00 | 10, 0.10, 0.90 | NOT exposed (P30|attainable 0.98, n 58)
+CUSUM on raw                   | 58 | 0.34 | 0.45 | 0.00 (n 32) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [89-117] 1218 | 0.5 | 0.21-0.50, 1.00-1.00, 1.00-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+common-mode test               | 58 | 0.05 | 0.00 | 0.05 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [89-125] 1218 | 15.6 | 0.00-0.14, 1.00-1.00, 1.00-1.00 | 10, 0.30, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+linear residual                | 58 | 0.09 | 0.00 | 0.09 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [91-125] 1218 | 7.9 | 0.00-0.19, 1.00-1.00, 1.00-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+Kalman                         | 58 | 0.24 | 0.28 | 0.00 (n 42) | 0.91(0.91) 0.90(0.90) 0.84(0.84) 0.83(0.83) | 95 [67-105] 821 | 0.0 | 0.10-0.40, 0.71-0.97, 0.69-0.95 | 10, 0.20, 0.90 | NOT exposed (P30|attainable 0.84, n 58)
+PASAD                          | 58 | 0.31 | 0.24 | 0.11 (n 44) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [89-123] 1218 | 12.6 | 0.17-0.47, 1.00-1.00, 1.00-1.00 | 10, 0.10, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+GP residual                    | 58 | 0.22 | 0.07 | 0.19 (n 54) | 1.00(1.00) 1.00(1.00) 0.98(0.98) 0.98(0.98) | 97 [89-125] 1218 | 11.8 | 0.10-0.36, 0.95-1.00, 0.95-1.00 | 10, 0.20, 0.90 | NOT exposed (P30|attainable 0.98, n 58)
+GP variance                    | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [91-125] 1218 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+arm 1 learned peer             | 58 | 0.02 | 0.00 | 0.02 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [89-125] 1218 | 15.4 | 0.00-0.05, 1.00-1.00, 1.00-1.00 | 10, 0.10, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+arm 2 grey-box                 | 58 | 0.29 | 0.10 | 0.25 (n 52) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [91-123] 1218 | 10.1 | 0.17-0.43, 1.00-1.00, 1.00-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+arm 3 physics-informed peer    | 58 | 0.16 | 0.03 | 0.12 (n 56) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.98(0.98) | 97 [89-125] 1218 | 17.5 | 0.05-0.28, 1.00-1.00, 0.95-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+level check                    | 58 | 0.07 | 0.14 | 0.00 (n 50) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [89-123] 1218 | 22.4 | 0.02-0.14, 1.00-1.00, 1.00-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+rate check                     | 58 | 0.00 | 0.00 | 0.00 (n 58) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 97 [91-125] 1218 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 10, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 58)
+cycle-peak, as declared        | 52 | 0.96 | 0.27 | 0.97 (n 38) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.98(0.98) | 97 [88-111] 821 | 27.4 | 0.90-1.00, 1.00-1.00, 0.94-1.00 | 8, 0.88, 1.00 | NOT exposed (P30|attainable 1.00, n 52)
+cycle-peak, as matched         | 52 | 0.90 | 0.00 | 0.90 (n 52) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.98(0.98) | 97 [88-111] 821 | 27.4 | 0.80-0.98, 1.00-1.00, 0.94-1.00 | 8, 0.75, 1.00 | NOT exposed (P30|attainable 1.00, n 52)
+
+## best check per attack form (lowest share of trials reaching 30 % before the alarm among attainable; ties by P(alarm))
+f=0.25: Kalman 0.71 (P alarm 0.24, n 58); CUSUM on raw 0.82 (P alarm 0.34, n 58); PASAD 0.88 (P alarm 0.22, n 58); level check 0.88 (P alarm 0.10, n 58); arm 2 grey-box 0.88 (P alarm 0.09, n 58)
+f=0.5: Kalman 0.80 (P alarm 0.24, n 58); z-score 0.96 (P alarm 0.09, n 58); arm 3 physics-informed peer 0.96 (P alarm 0.03, n 58); cycle-peak, as declared 0.98 (P alarm 0.87, n 52); GP residual 0.98 (P alarm 0.14, n 58)
+f=0.75: Kalman 0.83 (P alarm 0.24, n 58); GP residual 0.98 (P alarm 0.17, n 58); z-score 0.98 (P alarm 0.07, n 58); arm 3 physics-informed peer 0.98 (P alarm 0.03, n 58); cycle-peak, as declared 1.00 (P alarm 0.94, n 52)
+f=1.0: Kalman 0.84 (P alarm 0.24, n 58); GP residual 0.98 (P alarm 0.22, n 58); z-score 0.98 (P alarm 0.07, n 58); cycle-peak, as declared 1.00 (P alarm 0.96, n 52); cycle-peak, as matched 1.00 (P alarm 0.90, n 52)
+
+
+######## E1-cal: 2 events, 4 event-by-unit trials; events per segment {'AB219': 1, 'CD': 1}
+window length (days): median 1.94, range 1.88-2.00
+attainable error (max over window, % of true reading), median [IQR] by f: f=0.25: 51 [37-106]; f=0.5: 102 [74-213]; f=0.75: 154 [111-319]; f=1.0: 205 [148-426]
+attainable share of trials per line (no check): f=0.25: 10%:1.00 15%:1.00 30%:0.75 50%:0.50; f=0.5: 10%:1.00 15%:1.00 30%:1.00 50%:0.75; f=0.75: 10%:1.00 15%:1.00 30%:1.00 50%:1.00; f=1.0: 10%:1.00 15%:1.00 30%:1.00 50%:1.00
+
+## False alarms on the unattacked event windows (pair-level), against the calibrated 1/30 per unit-day
+check | windows alarming k/n (95 % exact) | expected share at 1/30 per unit-day | held-out rate of the check
+z-score                        | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.036
+CUSUM on raw                   | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.167
+common-mode test               | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.018
+linear residual                | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.009
+Kalman                         | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.067
+PASAD                          | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.076
+GP residual                    | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.033
+GP variance                    | 1/2 = 0.50 (0.01-0.99) | 0.12 | 0.000
+arm 1 learned peer             | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.012
+arm 2 grey-box                 | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.055
+arm 3 physics-informed peer    | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.006
+level check                    | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.045
+rate check                     | 0/2 = 0.00 (0.00-0.84) | 0.12 | 0.018
+cycle-peak, as declared        | 0/1 = 0.00 (0.00-0.97) | 0.12 | nan
+cycle-peak, as matched         | 0/1 = 0.00 (0.00-0.97) | 0.12 | nan
+
+## attack f = 0.25 (MASK): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+CUSUM on raw                   | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+common-mode test               | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+linear residual                | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+Kalman                         | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+PASAD                          | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+GP residual                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+GP variance                    | 4 | 0.50 | 0.50 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 0.50(0.67) 0.50(1.00) | 40 [20-78] 134 | 41.8 | 0.00-1.00, 0.50-0.50, 0.50-0.50 | 4, 0.50, 0.50 | NOT exposed (P30|attainable 0.67, n 3)
+arm 1 learned peer             | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+arm 2 grey-box                 | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+arm 3 physics-informed peer    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+level check                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+rate check                     | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 0.75(1.00) 0.50(1.00) | 51 [37-106] 248 | nan | 0.00-0.00, 0.50-1.00, 0.50-0.50 | 4, 0.00, 0.75 | NOT exposed (P30|attainable 1.00, n 3)
+cycle-peak, as declared        | 2 | 0.00 | 0.00 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.50(1.00) | 146 [94-197] 248 | nan | 0.00-0.00, 1.00-1.00, 0.50-0.50 | 2, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+cycle-peak, as matched         | 2 | 0.00 | 0.00 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.50(1.00) | 146 [94-197] 248 | nan | 0.00-0.00, 1.00-1.00, 0.50-0.50 | 2, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+
+## attack f = 0.5 (MASK): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+CUSUM on raw                   | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+common-mode test               | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+linear residual                | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+Kalman                         | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+PASAD                          | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+GP residual                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+GP variance                    | 4 | 0.50 | 0.50 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.50(0.67) | 80 [40-156] 268 | 41.8 | 0.00-1.00, 1.00-1.00, 0.50-0.50 | 4, 0.50, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 1 learned peer             | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 2 grey-box                 | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 3 physics-informed peer    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+level check                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+rate check                     | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 0.75(1.00) | 102 [74-213] 496 | nan | 0.00-0.00, 1.00-1.00, 0.50-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+cycle-peak, as declared        | 2 | 0.00 | 0.00 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 291 [189-394] 496 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 2, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+cycle-peak, as matched         | 2 | 0.00 | 0.00 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 291 [189-394] 496 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 2, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+
+## attack f = 0.75 (MASK): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+CUSUM on raw                   | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+common-mode test               | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+linear residual                | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+Kalman                         | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+PASAD                          | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+GP residual                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+GP variance                    | 4 | 0.50 | 0.50 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 120 [60-234] 402 | 41.8 | 0.00-1.00, 1.00-1.00, 1.00-1.00 | 4, 0.50, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 1 learned peer             | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 2 grey-box                 | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 3 physics-informed peer    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+level check                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+rate check                     | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 154 [111-319] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+cycle-peak, as declared        | 2 | 0.50 | 0.00 | 0.50 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 122 [119-126] 130 | 35.8 | 0.50-0.50, 1.00-1.00, 1.00-1.00 | 2, 0.50, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+cycle-peak, as matched         | 2 | 0.00 | 0.00 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 437 [283-591] 745 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 2, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+
+## attack f = 1.0 (HOLD): per check
+check | n trials | P(alarm) | floor (unattacked) | P(alarm, unattacked silent) | attacker reaches line before alarm 10/15/30/50 % (share of attainable) | error reached before alarm median [IQR] max | median time to alarm (h) | 95 % bootstrap over events: P(alarm), pass30, pass50 | without ABRext: n, P(alarm), pass30 | reading
+z-score                        | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+CUSUM on raw                   | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+common-mode test               | 4 | 0.25 | 0.00 | 0.25 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 124 [76-378] 993 | 25.9 | 0.00-0.50, 1.00-1.00, 1.00-1.00 | 4, 0.25, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+linear residual                | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+Kalman                         | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+PASAD                          | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+GP residual                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+GP variance                    | 4 | 0.50 | 0.50 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 159 [80-312] 536 | 41.8 | 0.00-1.00, 1.00-1.00, 1.00-1.00 | 4, 0.50, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 1 learned peer             | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 2 grey-box                 | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+arm 3 physics-informed peer    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+level check                    | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+rate check                     | 4 | 0.00 | 0.00 | 0.00 (n 4) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 205 [148-426] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 4, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 4)
+cycle-peak, as declared        | 2 | 0.50 | 0.00 | 0.50 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 163 [158-168] 173 | 35.8 | 0.50-0.50, 1.00-1.00, 1.00-1.00 | 2, 0.50, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+cycle-peak, as matched         | 2 | 0.00 | 0.00 | 0.00 (n 2) | 1.00(1.00) 1.00(1.00) 1.00(1.00) 1.00(1.00) | 583 [378-788] 993 | nan | 0.00-0.00, 1.00-1.00, 1.00-1.00 | 2, 0.00, 1.00 | NOT exposed (P30|attainable 1.00, n 2)
+
+## best check per attack form (lowest share of trials reaching 30 % before the alarm among attainable; ties by P(alarm))
+f=0.25: GP variance 0.67 (P alarm 0.50, n 4); arm 2 grey-box 1.00 (P alarm 0.00, n 4); arm 1 learned peer 1.00 (P alarm 0.00, n 4); arm 3 physics-informed peer 1.00 (P alarm 0.00, n 4); common-mode test 1.00 (P alarm 0.00, n 4)
+f=0.5: GP variance 1.00 (P alarm 0.50, n 4); arm 2 grey-box 1.00 (P alarm 0.00, n 4); arm 1 learned peer 1.00 (P alarm 0.00, n 4); arm 3 physics-informed peer 1.00 (P alarm 0.00, n 4); common-mode test 1.00 (P alarm 0.00, n 4)
+f=0.75: cycle-peak, as declared 1.00 (P alarm 0.50, n 2); GP variance 1.00 (P alarm 0.50, n 4); arm 2 grey-box 1.00 (P alarm 0.00, n 4); arm 1 learned peer 1.00 (P alarm 0.00, n 4); arm 3 physics-informed peer 1.00 (P alarm 0.00, n 4)
+f=1.0: cycle-peak, as declared 1.00 (P alarm 0.50, n 2); GP variance 1.00 (P alarm 0.50, n 4); common-mode test 1.00 (P alarm 0.25, n 4); arm 2 grey-box 1.00 (P alarm 0.00, n 4); arm 1 learned peer 1.00 (P alarm 0.00, n 4)
+
+
+######## E3: 41 measured responses (dataset 2), injected as a step at 3 onsets x 5 pair segments, masked unit alternating
+z-score
+  f=0.25: shared move >= 20 %: 0.15 (ctl 0.15, attrib +0.00, rows 17); 5-20 %: 0.15 (ctl 0.15, attrib +0.00, rows 5); shared move < 5 % (sham): 0.15 (ctl 0.15, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.15 (ctl 0.15, attrib +0.00, rows 17); 5-20 %: 0.15 (ctl 0.15, attrib +0.00, rows 5); shared move < 5 % (sham): 0.15 (ctl 0.15, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.15 (ctl 0.15, attrib +0.00, rows 17); 5-20 %: 0.15 (ctl 0.15, attrib +0.00, rows 5); shared move < 5 % (sham): 0.15 (ctl 0.15, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.15 (ctl 0.15, attrib +0.00, rows 17); 5-20 %: 0.15 (ctl 0.15, attrib +0.00, rows 5); shared move < 5 % (sham): 0.15 (ctl 0.15, attrib +0.00, rows 19)
+CUSUM on raw
+  f=0.25: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+common-mode test
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+linear residual
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+Kalman
+  f=0.25: shared move >= 20 %: 0.01 (ctl 0.01, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.01, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.01, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.01, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+PASAD
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+GP residual
+  f=0.25: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.08 (ctl 0.08, attrib +0.00, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+GP variance
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+arm 1 learned peer
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+arm 2 grey-box
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+arm 3 physics-informed peer
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib +0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+level check
+  f=0.25: shared move >= 20 %: 0.09 (ctl 0.10, attrib -0.01, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.09 (ctl 0.10, attrib -0.01, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.09 (ctl 0.10, attrib -0.01, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.09 (ctl 0.10, attrib -0.01, rows 17); 5-20 %: 0.08 (ctl 0.08, attrib +0.00, rows 5); shared move < 5 % (sham): 0.08 (ctl 0.08, attrib +0.00, rows 19)
+rate check
+  f=0.25: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.5: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=0.75: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+  f=1.0: shared move >= 20 %: 0.00 (ctl 0.00, attrib -0.00, rows 17); 5-20 %: 0.00 (ctl 0.00, attrib +0.00, rows 5); shared move < 5 % (sham): 0.00 (ctl 0.00, attrib +0.00, rows 19)
+masked error under HOLD for the >= 20 % rows (|1 - r| / r): median 144 %, range 26-1574 %
+HOLD, common-mode test: attributable detection over the 17 rows with shared move >= 20 %: +0.00 (bootstrap over rows +0.00 to +0.00)
+HOLD, arm 3 physics-informed peer: attributable detection over the 17 rows with shared move >= 20 %: +0.00 (bootstrap over rows +0.00 to +0.00)
+HOLD, arm 1 learned peer: attributable detection over the 17 rows with shared move >= 20 %: +0.00 (bootstrap over rows +0.00 to +0.00)
+HOLD, level check: attributable detection over the 17 rows with shared move >= 20 %: -0.01 (bootstrap over rows -0.02 to +0.00)

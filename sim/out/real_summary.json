@@ -1,0 +1,80 @@
+{
+ "triplets": {
+  "classes": {
+   "zscore": "FAIL",
+   "cusum_raw": "FAIL",
+   "common": "FAIL",
+   "linres": "FAIL",
+   "kalman": "FAIL",
+   "pasad": "FAIL",
+   "gpres": "FAIL",
+   "gpvar": "FAIL",
+   "arm_peer": "FAIL",
+   "arm_greybox": "FAIL",
+   "arm_physpeer": "FAIL"
+  },
+  "rho": {
+   "zscore|-1": Infinity,
+   "zscore|+1": Infinity,
+   "cusum_raw|-1": Infinity,
+   "cusum_raw|+1": Infinity,
+   "common|-1": Infinity,
+   "common|+1": Infinity,
+   "linres|-1": Infinity,
+   "linres|+1": Infinity,
+   "kalman|-1": Infinity,
+   "kalman|+1": Infinity,
+   "pasad|-1": Infinity,
+   "pasad|+1": Infinity,
+   "gpres|-1": Infinity,
+   "gpres|+1": Infinity,
+   "gpvar|-1": Infinity,
+   "gpvar|+1": Infinity,
+   "arm_peer|-1": Infinity,
+   "arm_peer|+1": Infinity,
+   "arm_greybox|-1": Infinity,
+   "arm_greybox|+1": Infinity,
+   "arm_physpeer|-1": Infinity,
+   "arm_physpeer|+1": Infinity
+  }
+ },
+ "pairs": {
+  "classes": {
+   "zscore": "FAIL",
+   "cusum_raw": "FAIL",
+   "common": "FAIL",
+   "linres": "FAIL",
+   "kalman": "FAIL",
+   "pasad": "FAIL",
+   "gpres": "FAIL",
+   "gpvar": "FAIL",
+   "arm_peer": "FAIL",
+   "arm_greybox": "PASS",
+   "arm_physpeer": "FAIL"
+  },
+  "rho": {
+   "zscore|-1": Infinity,
+   "zscore|+1": Infinity,
+   "cusum_raw|-1": Infinity,
+   "cusum_raw|+1": Infinity,
+   "common|-1": Infinity,
+   "common|+1": Infinity,
+   "linres|-1": Infinity,
+   "linres|+1": Infinity,
+   "kalman|-1": Infinity,
+   "kalman|+1": Infinity,
+   "pasad|-1": Infinity,
+   "pasad|+1": Infinity,
+   "gpres|-1": Infinity,
+   "gpres|+1": Infinity,
+   "gpvar|-1": Infinity,
+   "gpvar|+1": Infinity,
+   "arm_peer|-1": Infinity,
+   "arm_peer|+1": Infinity,
+   "arm_greybox|-1": 10.000000000000002,
+   "arm_greybox|+1": Infinity,
+   "arm_physpeer|-1": Infinity,
+   "arm_physpeer|+1": Infinity
+  }
+ }
+}

@@ -1,0 +1,22 @@
+== add
+ P(pass 10 %) at [10, 14, 20, 30, 40, 50] -> [1.0, 1.0, 0.97, 1.0, 1.0, 1.0]
+ P(pass 50 %) at [10, 14, 20, 30, 40, 50] -> [0.33, 0.53, 0.6, 0.6, 0.7, 0.67]
+  median err at alarm @ 3 delta: 13 % (n alarmed 9 of 30)
+  median err at alarm @ 5 delta: 21 % (n alarmed 9 of 30)
+  median err at alarm @ 10 delta: 38 % (n alarmed 25 of 30)
+  median err at alarm @ 14 delta: 50 % (n alarmed 25 of 30)
+  median err at alarm @ 20 delta: 55 % (n alarmed 26 of 30)
+  median err at alarm @ 30 delta: 67 % (n alarmed 28 of 30)
+  median err at alarm @ 50 delta: 61 % (n alarmed 28 of 30)
+== mult
+ P(pass 10 %) at [10, 14, 20, 30, 40, 50] -> [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+ P(pass 50 %) at [10, 14, 20, 30, 40, 50] -> [0.77, 0.9, 0.93, 0.93, 0.97, 0.97]
+  median err at alarm @ 3 delta: 13 % (n alarmed 6 of 30)
+  median err at alarm @ 5 delta: 19 % (n alarmed 6 of 30)
+  median err at alarm @ 10 delta: 32 % (n alarmed 5 of 30)
+  median err at alarm @ 14 delta: 48 % (n alarmed 6 of 30)
+  median err at alarm @ 20 delta: 99 % (n alarmed 26 of 30)
+  median err at alarm @ 30 delta: 100 % (n alarmed 30 of 30)
+  median err at alarm @ 50 delta: 100 % (n alarmed 28 of 30)
+level check threshold (3.62 log units) : slowest ramp that removes 1-q of the reading in 14 d = 15.4 delta ; in 11.4 d (AB730 median window) = 19.0 delta
+zero : slowest ramp that removes 1-q of the reading in 14 d = 15.9 delta ; in 11.4 d (AB730 median window) = 19.5 delta

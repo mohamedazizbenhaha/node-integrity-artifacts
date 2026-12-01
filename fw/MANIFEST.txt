@@ -1,0 +1,18 @@
+# git blob id and file name of every firmware source file (path under fw/)
+# blob ids of the sources as released separately (not part of this bundle)
+467274f50578d219427d27adc8e3429ad789d1ec src_tag/Sensor_Manager.c
+9abba84ace43662582b64be3bb872be6ed759272 src_tag/SN_PPHRB_12615.c
+b5d73cdac42343627875d75c151c13652c822f2b src_tag/SN_PCTZB_1256.c
+2f61fef96b537aa81fd802fd53b626a71ebc7d95 src_tag/SN_PODOJ_01692.c
+e59961184d17685e1a913de769b31794c142c5af src_tag/Modbus_Manager.c
+b9f8b76e89e6caf1f52875f3d92296ff79d02bbe src_tag/ads1115.c
+01619480fc278664a983346ed4fe3b43f85822fe src_tag/MQTT_Manager.c
+5de879861a4f7748be207cc697a0ce6203c2a57c src_tag/inc/Commun_Lib.h
+dc0a1c11a5818d72557e7458a0cb2df2bb06224b src_tag/inc/MQTT_Manager.h
+a2601e6babd4c11f20b52157636a74b0f7bbcdf7 src_tag/inc/Modbus_Manager.h
+8646cda988b1c3269d690c45edaa0f47348030db src_tag/inc/Sensor_Manager.h
+cbc8f26072908d7bf4de351e6c0975fa27a172d4 src_tag/inc/SN_PCTZB_1256.h
+854c414aa3728bc66deb196fc20598c93d71b590 src_tag/inc/SN_PODOJ_01692.h
+3dcad23a56ce5b1f52a3731a8199d3fafa9f05f6 src_tag/inc/SN_PPHRB_12615.h
+eafc3c7c041d7dc3de3566ddd5f66a8d2adf9a43 src_tag/inc/ads1115.h
+cedeb17fbe9f55eb654822301f30e3ca96edcc93 src_tag/inc/RGB_Controle.h

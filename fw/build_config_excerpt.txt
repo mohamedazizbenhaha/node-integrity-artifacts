@@ -1,0 +1,11 @@
+# Selected lines of the node's build configuration (ESP-IDF sdkconfig), copied unmodified, with their line numbers in the full file.
+# git blob id of the full file: 4c362377232963aa3a99ac25654631d17943e020
+# These are the settings the paper reads: secure boot, flash encryption and application rollback are off; TLS is compiled in.
+3:# Espressif IoT Development Framework (ESP-IDF) 5.2.2 Project Configuration
+231:CONFIG_IDF_TARGET="esp32"
+289:# CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE is not set
+302:# CONFIG_SECURE_BOOT is not set
+303:# CONFIG_SECURE_FLASH_ENC_ENABLED is not set
+582:CONFIG_ESP_TLS_USING_MBEDTLS=y
+1459:CONFIG_MQTT_PROTOCOL_311=y
+1461:CONFIG_MQTT_TRANSPORT_SSL=y

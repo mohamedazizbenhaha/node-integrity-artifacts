@@ -1,0 +1,75 @@
+thresholds recomputed: {1: 0.2522, 2: 0.29, 3: 0.4277, 4: 0.4918}
+equal to verify/cyclepeak_records.json: True
+calibration cycles pooled 28, calibration unit-days 131.9; held-out cycles 104, unit-days 329.7
+
+=== AS DECLARED: calibration half only, counted once  h = 0.2522
+calibration half: 4 counted exceedances in 131.9 unit-days = 0.0303/unit-day (target 0.0333)
+held-out half: 27 counted false alarms in 329.7 unit-days = 0.0819/unit-day (95 % exact 0.0563-0.1119); ratio to target 2.46
+  [3 onsets, 30 trials/grid point] floor (clean window alarms) 0.80; rho* 7.9 delta (bootstrap over segments 0.2-9.4; LOSO 6.1-8.5; A/B 8.5, C/D 5.7)
+    margins rho*/line: 10 %: 4.97, 15 %: 3.31, 30 %: 1.66, 50 %: 0.99
+    10 delta: P(detect) 0.97; attacker passes before the alarm 10%:0.77 15%:0.73 30%:0.53 50%:0.07; median error at alarm 34 %
+    14 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.77 30%:0.57 50%:0.33; median error at alarm 39 %
+    20 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.90 30%:0.63 50%:0.47; median error at alarm 47 %
+    30 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.67 50%:0.53; median error at alarm 51 %
+    50 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.87 50%:0.53; median error at alarm 61 %
+  [9 onsets, 90 trials/grid point] floor (clean window alarms) 0.82; rho* 9.4 delta (bootstrap over segments 0.2-10.8; LOSO 0.8-9.9; A/B 9.9, C/D 5.3)
+    margins rho*/line: 10 %: 5.94, 15 %: 3.96, 30 %: 1.98, 50 %: 1.19
+    10 delta: P(detect) 0.92; attacker passes before the alarm 10%:0.88 15%:0.81 30%:0.47 50%:0.12; median error at alarm 27 %
+    14 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.96 15%:0.86 30%:0.62 50%:0.26; median error at alarm 38 %
+    20 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.96 15%:0.94 30%:0.74 50%:0.39; median error at alarm 42 %
+    30 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.96 30%:0.80 50%:0.60; median error at alarm 58 %
+    50 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.98 30%:0.93 50%:0.73; median error at alarm 79 %
+
+=== declared sensitivity: calibration half, counted twice  h = 0.2900
+calibration half: 4 counted exceedances in 131.9 unit-days = 0.0303/unit-day (target 0.0333)
+held-out half: 46 counted false alarms in 329.7 unit-days = 0.1395/unit-day (95 % exact 0.0919-0.1975); ratio to target 4.19
+  [3 onsets, 30 trials/grid point] floor (clean window alarms) 0.80; rho* 7.9 delta (bootstrap over segments 0.2-10.0; LOSO 6.1-8.5; A/B 8.5, C/D 5.7)
+    margins rho*/line: 10 %: 4.97, 15 %: 3.31, 30 %: 1.66, 50 %: 0.99
+    10 delta: P(detect) 0.97; attacker passes before the alarm 10%:0.77 15%:0.73 30%:0.57 50%:0.10; median error at alarm 34 %
+    14 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.77 30%:0.57 50%:0.33; median error at alarm 40 %
+    20 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.73 50%:0.53; median error at alarm 53 %
+    30 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.77 50%:0.57; median error at alarm 57 %
+    50 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.90 50%:0.57; median error at alarm 61 %
+  [9 onsets, 90 trials/grid point] floor (clean window alarms) 0.78; rho* 10.3 delta (bootstrap over segments 0.2-11.3; LOSO 9.9-10.8; A/B 10.8, C/D 7.3)
+    margins rho*/line: 10 %: 6.47, 15 %: 4.31, 30 %: 2.16, 50 %: 1.29
+    10 delta: P(detect) 0.89; attacker passes before the alarm 10%:0.90 15%:0.83 30%:0.56 50%:0.19; median error at alarm 30 %
+    14 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.88 30%:0.64 50%:0.27; median error at alarm 39 %
+    20 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.98 30%:0.81 50%:0.43; median error at alarm 46 %
+    30 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.98 30%:0.88 50%:0.62; median error at alarm 59 %
+    50 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.98 30%:0.97 50%:0.79; median error at alarm 82 %
+
+=== post-hoc: set on held-out clean cycles (rate 1/30)  h = 0.4277
+calibration half: 0 counted exceedances in 131.9 unit-days = 0.0000/unit-day (target 0.0333)
+held-out half: 10 counted false alarms in 329.7 unit-days = 0.0303/unit-day (95 % exact 0.0148-0.0535); ratio to target 0.91
+  [3 onsets, 30 trials/grid point] floor (clean window alarms) 0.47; rho* 11.0 delta (bootstrap over segments 6.8-15.2; LOSO 9.6-11.6; A/B 11.6, C/D 8.1)
+    margins rho*/line: 10 %: 6.90, 15 %: 4.60, 30 %: 2.30, 50 %: 1.38
+    10 delta: P(detect) 0.87; attacker passes before the alarm 10%:0.83 15%:0.83 30%:0.73 50%:0.33; median error at alarm 38 %
+    14 delta: P(detect) 0.93; attacker passes before the alarm 10%:0.93 15%:0.87 30%:0.83 50%:0.63; median error at alarm 53 %
+    20 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.80 50%:0.63; median error at alarm 60 %
+    30 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.83 50%:0.70; median error at alarm 75 %
+    50 delta: P(detect) 1.00; attacker passes before the alarm 10%:0.93 15%:0.93 30%:0.93 50%:0.77; median error at alarm 80 %
+  [9 onsets, 90 trials/grid point] floor (clean window alarms) 0.40; rho* 12.6 delta (bootstrap over segments 9.8-15.2; LOSO 11.9-13.2; A/B 13.2, C/D 9.1)
+    margins rho*/line: 10 %: 7.96, 15 %: 5.31, 30 %: 2.65, 50 %: 1.59
+    10 delta: P(detect) 0.80; attacker passes before the alarm 10%:0.92 15%:0.89 30%:0.69 50%:0.34; median error at alarm 36 %
+    14 delta: P(detect) 0.94; attacker passes before the alarm 10%:0.98 15%:0.92 30%:0.83 50%:0.50; median error at alarm 48 %
+    20 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.98 30%:0.90 50%:0.62; median error at alarm 57 %
+    30 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.98 30%:0.93 50%:0.76; median error at alarm 67 %
+    50 delta: P(detect) 0.98; attacker passes before the alarm 10%:0.98 15%:0.98 30%:0.98 50%:0.90; median error at alarm 84 %
+
+=== post-hoc MATCHED: clean 14-day window alarms with prob. 0.20  h = 0.4918
+calibration half: 0 counted exceedances in 131.9 unit-days = 0.0000/unit-day (target 0.0333)
+held-out half: 6 counted false alarms in 329.7 unit-days = 0.0182/unit-day (95 % exact 0.0068-0.0383); ratio to target 0.55
+  [3 onsets, 30 trials/grid point] floor (clean window alarms) 0.20; rho* 11.5 delta (bootstrap over segments 9.4-16.0; LOSO 10.6-11.8; A/B 11.8, C/D 9.0)
+    margins rho*/line: 10 %: 7.22, 15 %: 4.82, 30 %: 2.41, 50 %: 1.44
+    10 delta: P(detect) 0.80; attacker passes before the alarm 10%:0.97 15%:0.97 30%:0.90 50%:0.47; median error at alarm 41 %
+    14 delta: P(detect) 0.93; attacker passes before the alarm 10%:1.00 15%:0.97 30%:0.93 50%:0.70; median error at alarm 55 %
+    20 delta: P(detect) 1.00; attacker passes before the alarm 10%:1.00 15%:1.00 30%:0.97 50%:0.83; median error at alarm 67 %
+    30 delta: P(detect) 1.00; attacker passes before the alarm 10%:1.00 15%:1.00 30%:0.93 50%:0.83; median error at alarm 85 %
+    50 delta: P(detect) 1.00; attacker passes before the alarm 10%:1.00 15%:1.00 30%:1.00 50%:0.83; median error at alarm 85 %
+  [9 onsets, 90 trials/grid point] floor (clean window alarms) 0.20; rho* 13.2 delta (bootstrap over segments 11.0-17.2; LOSO 12.3-13.9; A/B 13.9, C/D 9.6)
+    margins rho*/line: 10 %: 8.29, 15 %: 5.53, 30 %: 2.76, 50 %: 1.66
+    10 delta: P(detect) 0.73; attacker passes before the alarm 10%:0.98 15%:0.97 30%:0.81 50%:0.46; median error at alarm 42 %
+    14 delta: P(detect) 0.92; attacker passes before the alarm 10%:1.00 15%:0.97 30%:0.89 50%:0.62; median error at alarm 53 %
+    20 delta: P(detect) 0.98; attacker passes before the alarm 10%:1.00 15%:1.00 30%:0.96 50%:0.73; median error at alarm 60 %
+    30 delta: P(detect) 0.98; attacker passes before the alarm 10%:1.00 15%:1.00 30%:0.97 50%:0.82; median error at alarm 69 %
+    50 delta: P(detect) 0.98; attacker passes before the alarm 10%:1.00 15%:1.00 30%:1.00 50%:0.93; median error at alarm 90 %

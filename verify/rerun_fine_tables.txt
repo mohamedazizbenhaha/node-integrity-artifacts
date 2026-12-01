@@ -1,0 +1,152 @@
+thresholds {'zscore': 21.645, 'cusum_raw': 1146.548, 'common': 535.344, 'linres': 504.204, 'kalman': 945.058, 'pasad': 1.108, 'gpres': 444.359, 'gpvar': 9606.636, 'arm_peer': 8260.196, 'arm_greybox': 323.894, 'arm_physpeer': 716.24, 'floor': 0.5, 'zero': 0.5, 'level': 3.619, 'rate': 4.406}
+held-out FA / unit-day {'zscore': 0.036, 'cusum_raw': 0.167, 'common': 0.018, 'linres': 0.009, 'kalman': 0.067, 'pasad': 0.076, 'gpres': 0.033, 'gpvar': 0.0, 'arm_peer': 0.012, 'arm_greybox': 0.055, 'arm_physpeer': 0.006, 'floor': 0.0, 'zero': 0.0, 'level': 0.045, 'rate': 0.018}
+
+=== mult, 3 onsets (protocol): trials per grid point = 30
+detector | rho* | 95 % segment bootstrap | leave-one-segment-out | A/B pair (4 seg) | C/D pair (1 seg) | margin 10 % | margin 50 % | P at 7.94->(7,10) / 14 / 16 / 20
+common       | 25.0 | 17.0-27.7 | 18.6-25.9 | 25.9 | 15.4 | 15.7 | 3.15 | 0.20 0.17 0.20 0.53 0.87
+arm_greybox  | 20.0 | 17.5-28.2 | 18.8-21.2 | 21.2 | 18.7 | 12.6 | 2.52 | 0.40 0.40 0.40 0.50 0.90
+arm_physpeer | 30.0 | 18.9-> 50 | 27.9-> 50 | > 50 | 18.7 | 18.9 | 3.78 | 0.07 0.07 0.07 0.13 0.70
+arm_peer     | > 50 | 16.5-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.17 0.23 0.30 0.50 0.57
+pasad        | > 50 | 18.0-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.30 0.30 0.37 0.47 0.53
+zscore       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.43 0.43 0.40 0.40 0.33
+cusum_raw    | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.20 0.20 0.20 0.20 0.20
+linres       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.03 0.03 0.03 0.03 0.03
+kalman       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.40 0.37 0.37 0.37 0.37
+gpres        | > 50 | 0.2-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.47 0.43 0.43 0.40 0.40
+gpvar        | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.00 0.00 0.00 0.00 0.00
+level        | 16.0 | 15.7-22.0 | 15.7-17.6 | 17.6 | 15.8 | 10.1 | 2.02 | 0.10 0.13 0.33 0.90 0.93
+rate         | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.07 0.07 0.07 0.20 0.13
+zero         | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.00 0.00 0.00 0.00 0.00
+floor        | 12.6 | 5.6-14.0 | 8.7-13.0 | 13.0 | 0.8 | 8.0 | 1.59 | 0.77 0.83 0.97 1.00 1.00
+best check (floor excluded): level
+  best (level):
+    5: det 0.10, pass10 0.93, pass50 0.00, median err at alarm 0 %
+    7: det 0.10, pass10 0.93, pass50 0.00, median err at alarm 0 %
+    10: det 0.13, pass10 0.93, pass50 0.83, median err at alarm 19 %
+    14: det 0.33, pass10 0.93, pass50 0.93, median err at alarm 84 %
+    16: det 0.90, pass10 0.93, pass50 0.93, median err at alarm 96 %
+    20: det 0.93, pass10 0.93, pass50 0.93, median err at alarm 92 %
+    30: det 1.00, pass10 0.93, pass50 0.93, median err at alarm 97 %
+    50: det 1.00, pass10 0.93, pass50 0.93, median err at alarm 100 %
+  union of all 14 (floor excluded):
+    5: det 0.87, pass10 0.53, pass50 0.00, median err at alarm 8 %
+    7: det 0.87, pass10 0.60, pass50 0.00, median err at alarm 11 %
+    10: det 0.90, pass10 0.77, pass50 0.20, median err at alarm 21 %
+    14: det 1.00, pass10 0.87, pass50 0.27, median err at alarm 34 %
+    16: det 0.97, pass10 0.87, pass50 0.37, median err at alarm 34 %
+    20: det 0.97, pass10 0.87, pass50 0.43, median err at alarm 42 %
+    30: det 1.00, pass10 0.87, pass50 0.57, median err at alarm 64 %
+    50: det 1.00, pass10 0.87, pass50 0.63, median err at alarm 68 %
+
+=== mult, 9 onsets: trials per grid point = 90
+detector | rho* | 95 % segment bootstrap | leave-one-segment-out | A/B pair (4 seg) | C/D pair (1 seg) | margin 10 % | margin 50 % | P at 7.94->(7,10) / 14 / 16 / 20
+common       | 26.2 | 17.5-30.0 | 21.9-27.3 | 27.3 | 15.6 | 16.5 | 3.30 | 0.20 0.19 0.21 0.48 0.82
+arm_greybox  | 21.5 | 17.7-26.8 | 18.9-22.6 | 21.4 | 22.3 | 13.5 | 2.71 | 0.33 0.34 0.32 0.52 0.87
+arm_physpeer | 44.7 | 22.0-> 50 | 29.6-49.4 | 49.4 | 22.3 | 28.2 | 5.63 | 0.04 0.04 0.06 0.11 0.68
+arm_peer     | > 50 | 16.8-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.12 0.24 0.31 0.46 0.57
+pasad        | > 50 | 19.0-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.30 0.30 0.36 0.42 0.53
+zscore       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.44 0.42 0.42 0.42 0.38
+cusum_raw    | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.20 0.20 0.20 0.20 0.20
+linres       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.08 0.08 0.08 0.08 0.08
+kalman       | > 50 | 0.2-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.48 0.43 0.43 0.43 0.43
+gpres        | > 50 | 0.2-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.48 0.46 0.46 0.44 0.43
+gpvar        | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.00 0.00 0.00 0.00 0.00
+level        | 17.3 | 15.7-21.1 | 15.9-17.9 | 17.9 | 15.7 | 10.9 | 2.18 | 0.11 0.12 0.33 0.83 0.94
+rate         | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.07 0.07 0.07 0.19 0.18
+zero         | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.00 0.00 0.00 0.00 0.00
+floor        | 13.0 | 4.1-15.3 | 10.3-13.9 | 13.9 | 0.8 | 8.2 | 1.63 | 0.76 0.82 0.92 1.00 1.00
+best check (floor excluded): level
+  best (level):
+    5: det 0.11, pass10 0.92, pass50 0.00, median err at alarm 8 %
+    7: det 0.11, pass10 0.94, pass50 0.00, median err at alarm 11 %
+    10: det 0.12, pass10 0.96, pass50 0.80, median err at alarm 17 %
+    14: det 0.33, pass10 0.96, pass50 0.92, median err at alarm 85 %
+    16: det 0.83, pass10 0.96, pass50 0.92, median err at alarm 93 %
+    20: det 0.94, pass10 0.96, pass50 0.92, median err at alarm 94 %
+    30: det 1.00, pass10 0.96, pass50 0.93, median err at alarm 97 %
+    50: det 1.00, pass10 0.98, pass50 0.96, median err at alarm 98 %
+  union of all 14 (floor excluded):
+    5: det 0.84, pass10 0.43, pass50 0.00, median err at alarm 6 %
+    7: det 0.84, pass10 0.48, pass50 0.00, median err at alarm 8 %
+    10: det 0.87, pass10 0.61, pass50 0.19, median err at alarm 13 %
+    14: det 0.96, pass10 0.69, pass50 0.23, median err at alarm 18 %
+    16: det 0.99, pass10 0.71, pass50 0.27, median err at alarm 21 %
+    20: det 0.99, pass10 0.76, pass50 0.32, median err at alarm 26 %
+    30: det 1.00, pass10 0.76, pass50 0.43, median err at alarm 41 %
+    50: det 1.00, pass10 0.83, pass50 0.56, median err at alarm 61 %
+
+=== add, 3 onsets (protocol): trials per grid point = 30
+detector | rho* | 95 % segment bootstrap | leave-one-segment-out | A/B pair (4 seg) | C/D pair (1 seg) | margin 10 % | margin 50 % | P at 7.94->(7,10) / 14 / 16 / 20
+common       | 23.5 | 7.0-34.6 | 15.6-24.4 | 24.4 | 6.7 | 14.8 | 2.95 | 0.57 0.83 0.83 0.87 0.87
+arm_greybox  | 10.0 | 2.4-18.0 | 7.8-13.2 | 13.2 | 6.3 | 6.3 | 1.26 | 0.80 0.90 0.93 0.93 0.97
+arm_physpeer | > 50 | 19.0-> 50 | > 50-> 50 | > 50 | 18.4 | inf | inf | 0.30 0.50 0.60 0.60 0.70
+arm_peer     | > 50 | 10.6-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.37 0.50 0.57 0.60 0.60
+pasad        | > 50 | 12.0-> 50 | 26.4-> 50 | > 50 | 28.4 | inf | inf | 0.37 0.40 0.50 0.53 0.57
+zscore       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.43 0.43 0.43 0.43 0.43
+cusum_raw    | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.20 0.20 0.20 0.20 0.20
+linres       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.07 0.07 0.07 0.07 0.07
+kalman       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.47 0.40 0.37 0.37 0.37
+gpres        | > 50 | 0.2-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.53 0.50 0.47 0.47 0.47
+gpvar        | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.00 0.00 0.00 0.00 0.00
+level        | 4.6 | 3.0-7.0 | 4.1-4.9 | 4.8 | 3.7 | 2.9 | 0.59 | 0.97 1.00 1.00 1.00 1.00
+rate         | 5.0 | 4.0-7.0 | 4.6-5.5 | 5.5 | 4.3 | 3.1 | 0.63 | 0.97 0.97 0.93 0.93 0.90
+zero         | 4.8 | 4.2-7.0 | 4.6-4.9 | 4.9 | 4.6 | 3.0 | 0.61 | 0.97 1.00 1.00 1.00 1.00
+floor        | 1.5 | 0.7-2.5 | 1.2-2.2 | 2.2 | 0.2 | 0.9 | 0.19 | 1.00 1.00 1.00 1.00 1.00
+best check (floor excluded): level
+  best (level):
+    5: det 0.93, pass10 0.90, pass50 0.00, median err at alarm 19 %
+    7: det 0.97, pass10 0.83, pass50 0.00, median err at alarm 20 %
+    10: det 1.00, pass10 0.87, pass50 0.00, median err at alarm 25 %
+    14: det 1.00, pass10 0.90, pass50 0.00, median err at alarm 22 %
+    16: det 1.00, pass10 0.90, pass50 0.10, median err at alarm 23 %
+    20: det 1.00, pass10 0.93, pass50 0.33, median err at alarm 28 %
+    30: det 1.00, pass10 0.93, pass50 0.20, median err at alarm 28 %
+    50: det 1.00, pass10 0.93, pass50 0.30, median err at alarm 31 %
+  union of all 14 (floor excluded):
+    5: det 1.00, pass10 0.50, pass50 0.00, median err at alarm 9 %
+    7: det 1.00, pass10 0.50, pass50 0.00, median err at alarm 10 %
+    10: det 1.00, pass10 0.67, pass50 0.00, median err at alarm 14 %
+    14: det 1.00, pass10 0.77, pass50 0.00, median err at alarm 18 %
+    16: det 1.00, pass10 0.73, pass50 0.03, median err at alarm 20 %
+    20: det 1.00, pass10 0.80, pass50 0.10, median err at alarm 22 %
+    30: det 1.00, pass10 0.87, pass50 0.13, median err at alarm 24 %
+    50: det 1.00, pass10 0.87, pass50 0.20, median err at alarm 28 %
+
+=== add, 9 onsets: trials per grid point = 90
+detector | rho* | 95 % segment bootstrap | leave-one-segment-out | A/B pair (4 seg) | C/D pair (1 seg) | margin 10 % | margin 50 % | P at 7.94->(7,10) / 14 / 16 / 20
+common       | 22.0 | 6.9-32.2 | 15.8-23.3 | 23.3 | 6.5 | 13.9 | 2.77 | 0.64 0.78 0.82 0.86 0.88
+arm_greybox  | 15.0 | 6.1-20.3 | 11.6-16.4 | 16.4 | 9.1 | 9.4 | 1.89 | 0.72 0.82 0.88 0.91 0.96
+arm_physpeer | > 50 | 27.4-> 50 | > 50-> 50 | > 50 | 25.5 | inf | inf | 0.31 0.47 0.53 0.53 0.64
+arm_peer     | > 50 | 12.6-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.32 0.46 0.58 0.60 0.60
+pasad        | > 50 | 14.0-> 50 | 29.2-> 50 | > 50 | 37.8 | inf | inf | 0.34 0.42 0.50 0.51 0.56
+zscore       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.43 0.43 0.43 0.43 0.43
+cusum_raw    | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.20 0.20 0.20 0.20 0.20
+linres       | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.11 0.11 0.11 0.11 0.11
+kalman       | > 50 | 0.2-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.56 0.49 0.43 0.42 0.42
+gpres        | > 50 | 0.2-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.53 0.52 0.50 0.49 0.49
+gpvar        | > 50 | > 50-> 50 | > 50-> 50 | > 50 | > 50 | inf | inf | 0.00 0.00 0.00 0.00 0.00
+level        | 4.7 | 3.9-6.0 | 4.2-4.9 | 4.8 | 3.7 | 2.9 | 0.59 | 0.99 1.00 1.00 1.00 1.00
+rate         | 5.2 | 4.3-6.2 | 4.8-5.6 | 5.6 | 4.3 | 3.3 | 0.66 | 0.98 0.99 0.98 0.98 0.96
+zero         | 4.9 | 4.4-6.5 | 4.6-5.2 | 5.2 | 4.6 | 3.1 | 0.62 | 0.98 1.00 1.00 1.00 1.00
+floor        | 2.4 | 0.6-2.9 | 1.8-2.5 | 2.5 | 0.2 | 1.5 | 0.30 | 1.00 1.00 1.00 1.00 1.00
+best check (floor excluded): level
+  best (level):
+    5: det 0.93, pass10 0.91, pass50 0.00, median err at alarm 18 %
+    7: det 0.99, pass10 0.88, pass50 0.00, median err at alarm 20 %
+    10: det 1.00, pass10 0.92, pass50 0.00, median err at alarm 22 %
+    14: det 1.00, pass10 0.92, pass50 0.02, median err at alarm 24 %
+    16: det 1.00, pass10 0.92, pass50 0.07, median err at alarm 25 %
+    20: det 1.00, pass10 0.96, pass50 0.12, median err at alarm 27 %
+    30: det 1.00, pass10 0.94, pass50 0.20, median err at alarm 31 %
+    50: det 1.00, pass10 0.96, pass50 0.37, median err at alarm 38 %
+  union of all 14 (floor excluded):
+    5: det 1.00, pass10 0.41, pass50 0.00, median err at alarm 7 %
+    7: det 1.00, pass10 0.43, pass50 0.00, median err at alarm 9 %
+    10: det 1.00, pass10 0.57, pass50 0.00, median err at alarm 13 %
+    14: det 1.00, pass10 0.64, pass50 0.00, median err at alarm 15 %
+    16: det 1.00, pass10 0.66, pass50 0.01, median err at alarm 17 %
+    20: det 1.00, pass10 0.73, pass50 0.03, median err at alarm 17 %
+    30: det 1.00, pass10 0.74, pass50 0.10, median err at alarm 22 %
+    50: det 1.00, pass10 0.81, pass50 0.19, median err at alarm 29 %
+
+floor bound (reading to 1/37 of V_ref): 15.4 delta for 14 d; window median 14.0 d -> 15.4 delta; shortest 8.1 d -> 26.6 delta

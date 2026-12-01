@@ -1,0 +1,43 @@
+event_type,key,level_mg_L,stage,window_start_h,window_end_h,base_A,base_C,end_A,end_C,ratio_A,ratio_C,A_C_log_ratio_jump_pct,both_move_same_way,shared_move_pct
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,0,1,1.72,3.3,0.9975,1.005,0.9897,1.032,0.9921,1.028,3.509,False,0.9627
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,0,2,2,3.59,0.999,1.003,0.9868,1.007,0.9878,1.004,1.644,False,0.406
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,0,3,2.29,3.87,0.9898,1.01,0.9938,1.029,1.004,1.019,1.476,True,1.143
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,100,1,1.72,3.3,1.001,1.003,1.034,1.048,1.033,1.045,1.225,True,3.821
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,100,2,2,3.59,1.001,1.001,0.9975,0.9671,0.9961,0.9661,3.064,True,1.921
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,100,3,2.29,3.87,1.002,1.008,0.7718,0.5792,0.7701,0.5749,29.24,True,40.74
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,200,1,1.72,3.3,1,0.9992,0.9874,0.9934,0.9872,0.9942,0.7078,True,0.9309
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,200,2,2,3.59,0.9998,1,0.8692,0.7807,0.8694,0.7804,10.8,True,19.4
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,200,3,2.29,3.87,0.9941,0.995,0.4527,0.3424,0.4554,0.3441,28,True,92.67
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,300,1,1.72,3.3,1.002,1.001,0.9789,0.9615,0.9774,0.9603,1.77,True,3.169
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,300,2,2,3.59,1.001,1.002,0.7117,0.466,0.7111,0.4649,42.5,True,55.34
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,300,3,2.29,3.87,1.009,0.995,0.2356,0.2176,0.2334,0.2187,6.516,True,148.7
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,400,1,1.72,3.3,1.001,1.003,0.7173,0.5696,0.7168,0.5681,23.25,True,44.92
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,400,2,2,3.59,1.001,1.001,0.361,0.2268,0.3607,0.2266,46.46,True,125.2
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,400,3,2.29,3.87,1.001,0.9967,0.129,0.05953,0.1289,0.05972,76.93,True,243.3
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,500,1,1.72,3.3,0.9998,1,0.4982,0.3508,0.4983,0.3507,35.14,True,87.22
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,500,2,2,3.59,1,1.001,0.2804,0.1678,0.2803,0.1677,51.4,True,152.9
+"BOD decrease (LoBOD, mg/L of medium BOD)",LoBOD,500,3,2.29,3.87,0.9976,1.003,0.1513,0.07661,0.1517,0.07634,68.64,True,222.9
+4-nitrophenol toxic shock (mg/L),4NP,0,1,1.72,3.3,0.9973,1.004,0.9943,1.03,0.997,1.026,2.896,False,1.148
+4-nitrophenol toxic shock (mg/L),4NP,0,2,2,3.59,0.9986,1.005,0.987,1.01,0.9884,1.005,1.67,False,0.3339
+4-nitrophenol toxic shock (mg/L),4NP,0,3,2.29,3.87,0.9906,1.012,0.9578,1.022,0.9669,1.01,4.338,False,1.197
+4-nitrophenol toxic shock (mg/L),4NP,10,1,1.72,3.3,1.001,1.001,0.9938,0.99,0.9931,0.9885,0.4637,True,0.9234
+4-nitrophenol toxic shock (mg/L),4NP,10,2,2,3.59,1,0.9998,0.985,0.9785,0.985,0.9788,0.6334,True,1.829
+4-nitrophenol toxic shock (mg/L),4NP,10,3,2.29,3.87,0.9989,1,1.015,1.019,1.016,1.019,0.2842,True,1.693
+4-nitrophenol toxic shock (mg/L),4NP,25,1,1.72,3.3,0.9993,1,0.9671,0.9618,0.9678,0.9617,0.63,True,3.59
+4-nitrophenol toxic shock (mg/L),4NP,25,2,2,3.59,1,1,0.9583,0.959,0.9583,0.9587,0.04004,True,4.243
+4-nitrophenol toxic shock (mg/L),4NP,25,3,2.29,3.87,0.9882,0.9946,0.9956,0.985,1.007,0.9903,1.711,False,0.1158
+4-nitrophenol toxic shock (mg/L),4NP,75,1,1.72,3.3,1.002,0.9983,0.9281,0.8576,0.9263,0.8591,7.53,True,11.42
+4-nitrophenol toxic shock (mg/L),4NP,75,2,2,3.59,1.002,1.003,0.937,0.9537,0.9348,0.9505,1.658,True,5.911
+4-nitrophenol toxic shock (mg/L),4NP,75,3,2.29,3.87,1.005,0.9998,0.8889,0.9594,0.8845,0.9596,8.151,True,8.202
+4-nitrophenol toxic shock (mg/L),4NP,112.5,1,1.72,3.3,1,0.9998,0.5797,0.3944,0.5794,0.3944,38.46,True,73.8
+4-nitrophenol toxic shock (mg/L),4NP,112.5,2,2,3.59,1.001,1.001,0.5213,0.599,0.5206,0.5984,13.93,True,58.31
+4-nitrophenol toxic shock (mg/L),4NP,112.5,3,2.29,3.87,0.9959,0.9932,0.4799,0.5361,0.4818,0.5398,11.35,True,67.34
+4-nitrophenol toxic shock (mg/L),4NP,150,1,1.72,3.3,1.001,1.002,0.2583,0.5733,0.2581,0.5722,79.63,True,95.64
+4-nitrophenol toxic shock (mg/L),4NP,150,2,2,3.59,1.003,1.002,0.4292,0.2744,0.428,0.2737,44.71,True,107.2
+4-nitrophenol toxic shock (mg/L),4NP,150,3,2.29,3.87,1.002,1.005,0.2344,0.2956,0.234,0.294,22.85,True,133.8
+substrate inhibition (mg/L COD),SubInh,2000,1,1.72,3.3,1.009,0.9873,0.6546,1.023,0.6488,1.036,46.85,False,19.84
+substrate inhibition (mg/L COD),SubInh,2000,2,2,3.59,1.006,1.022,0.9977,1.003,0.9919,0.9815,1.057,True,1.337
+substrate inhibition (mg/L COD),SubInh,2000,3,2.29,3.87,,1.022,,1.001,,,,,
+BOD increase (mg/L),BODInc,100,1,1.72,3.3,0.9565,0.9309,0.9564,0.9457,1,1.016,1.579,False,0.7859
+BOD increase (mg/L),BODInc,100,2,2,3.59,0.7815,1.056,0.8422,1.036,1.078,0.9817,9.326,False,2.814
+BOD increase (mg/L),BODInc,100,3,2.29,3.87,0.06611,0.365,0.2708,0.4934,4.096,1.352,110.9,True,85.58

@@ -1,0 +1,49 @@
+
+=== measured_high (multiplicative, downward); new grid [7, 10, 14, 15, 16, 17, 18, 19, 20, 22, 25, 30]
+held-out ARL0 new {'zscore': 37.5, 'cusum_raw': 30.8, 'gpres': 36.1, 'common': 37.8, 'arm_peer': 41.8, 'arm_greybox': 47.2, 'arm_physpeer': 57.5}
+held-out ARL0 old {'zscore': 37.5, 'cusum_raw': 30.8, 'gpres': 36.1, 'common': 37.8, 'arm_peer': 41.8, 'arm_greybox': 47.2, 'arm_physpeer': 57.5}
+zscore       rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 7:0.35 10:0.31 14:0.24 15:0.21 16:0.21 17:0.21 18:0.21 19:0.20 20:0.19 22:0.15 25:0.14 30:0.10
+cusum_raw    rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 7:0.16 10:0.09 14:0.07 15:0.06 16:0.06 17:0.06 18:0.06 19:0.06 20:0.06 22:0.06 25:0.06 30:0.06
+gpres        rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 7:0.30 10:0.30 14:0.33 15:0.33 16:0.35 17:0.36 18:0.36 19:0.39 20:0.41 22:0.41 25:0.42 30:0.44
+common       rho* 15.8 (15.8-15.9), margin 10.0 vs 10 %, 2.00 vs 50 %; old 19.1 (18.8-19.2); new value inside old interval: False
+    P 7:0.20 10:0.20 14:0.26 15:0.38 16:1.00 17:1.00 18:1.00 19:1.00 20:1.00 22:1.00 25:1.00 30:1.00
+arm_peer     rho* 15.8 (15.6-15.8), margin 9.9 vs 10 %, 1.99 vs 50 %; old 18.7 (18.4-19.0); new value inside old interval: False
+    P 7:0.29 10:0.29 14:0.45 15:0.57 16:1.00 17:1.00 18:1.00 19:1.00 20:1.00 22:1.00 25:1.00 30:1.00
+old not reported: [] new not reported: []
+
+=== measured_low (multiplicative, downward); new grid [7, 10, 14, 15, 16, 17, 18, 19, 20, 22, 25, 30]
+held-out ARL0 new {'zscore': 34.7, 'cusum_raw': 26.7, 'gpres': 42.1, 'common': 55.2, 'arm_peer': 33.0, 'arm_greybox': 33.5, 'arm_physpeer': 76.7}
+held-out ARL0 old {'zscore': 34.7, 'cusum_raw': 26.7, 'gpres': 42.1, 'common': 55.2, 'arm_peer': 33.0, 'arm_greybox': 33.5, 'arm_physpeer': 76.7}
+zscore       rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 7:0.34 10:0.28 14:0.24 15:0.24 16:0.21 17:0.20 18:0.20 19:0.19 20:0.17 22:0.12 25:0.11 30:0.06
+cusum_raw    rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 7:0.15 10:0.12 14:0.09 15:0.09 16:0.09 17:0.07 18:0.07 19:0.07 20:0.07 22:0.06 25:0.06 30:0.05
+gpres        rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 7:0.31 10:0.34 14:0.39 15:0.39 16:0.39 17:0.41 18:0.42 19:0.42 20:0.49 22:0.51 25:0.55 30:0.60
+arm_peer     rho* 15.5 (15.0-15.7), margin 9.8 vs 10 %, 1.95 vs 50 %; old 18.4 (17.7-18.7); new value inside old interval: False
+    P 7:0.31 10:0.36 14:0.57 15:0.80 16:1.00 17:1.00 18:1.00 19:1.00 20:1.00 22:1.00 25:1.00 30:1.00
+arm_greybox  rho* 14.8 (14.6-15.0), margin 9.3 vs 10 %, 1.87 vs 50 %; old 17.8 (16.7-18.3); new value inside old interval: False
+    P 7:0.28 10:0.33 14:0.69 15:0.95 16:1.00 17:1.00 18:1.00 19:1.00 20:1.00 22:1.00 25:1.00 30:1.00
+old not reported: [] new not reported: []
+
+=== unshared0.75 (multiplicative, downward); new grid [3, 4, 5, 6, 7, 10]
+held-out ARL0 new {'zscore': 29.2, 'cusum_raw': 22.9, 'gpres': 33.9, 'common': 33.7, 'arm_peer': 32.9, 'arm_greybox': 31.2, 'arm_physpeer': 44.9}
+held-out ARL0 old {'zscore': 29.2, 'cusum_raw': 22.9, 'gpres': 33.9, 'common': 33.7, 'arm_peer': 32.9, 'arm_greybox': 31.2, 'arm_physpeer': 44.9}
+zscore       rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 3:0.25 4:0.23 5:0.19 6:0.19 7:0.15 10:0.07
+cusum_raw    rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (inf-inf); new value inside old interval: True
+    P 3:0.25 4:0.25 5:0.24 6:0.20 7:0.20 10:0.17
+gpres        rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old inf (50.0-inf); new value inside old interval: True
+    P 3:0.40 4:0.42 5:0.42 6:0.45 7:0.46 10:0.51
+common       rho* 5.1 (4.7-5.6), margin 3.2 vs 10 %, 0.65 vs 50 %; old 5.2 (4.7-6.0); new value inside old interval: True
+    P 3:0.44 4:0.70 5:0.89 6:0.97 7:0.99 10:1.00
+arm_peer     rho* 9.5 (9.3-9.6), margin 6.0 vs 10 %, 1.19 vs 50 %; old 9.5 (9.3-9.6); new value inside old interval: True
+    P 3:0.12 4:0.14 5:0.15 6:0.20 7:0.40 10:0.99
+arm_greybox  rho* inf (inf-inf), margin inf vs 10 %, inf vs 50 %; old 13.4 (12.8-14.0); new value inside old interval: False
+    P 3:0.29 4:0.29 5:0.29 6:0.33 7:0.34 10:0.49
+arm_physpeer rho* 4.3 (3.9-4.7), margin 2.7 vs 10 %, 0.55 vs 50 %; old 4.5 (4.1-4.8); new value inside old interval: True
+    P 3:0.65 4:0.86 5:0.96 6:0.99 7:1.00 10:1.00
+old not reported: [] new not reported: []

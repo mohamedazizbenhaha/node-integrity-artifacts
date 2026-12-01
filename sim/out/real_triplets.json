@@ -1,0 +1,2588 @@
+{
+ "group": "triplets",
+ "segments": [
+  {
+   "name": "FlowABC-s1",
+   "days_usable": 17.569444444444443,
+   "units": [
+    "V_A1",
+    "V_B1",
+    "V_C1"
+   ]
+  },
+  {
+   "name": "FlowABC-s2",
+   "days_usable": 15.708333333333332,
+   "units": [
+    "V_A2",
+    "V_B2",
+    "V_C2"
+   ]
+  },
+  {
+   "name": "FlowABC-s3",
+   "days_usable": 13.583333333333332,
+   "units": [
+    "V_A3",
+    "V_B3",
+    "V_C3"
+   ]
+  },
+  {
+   "name": "FlowDEF-s1",
+   "days_usable": 10.770833333333332,
+   "units": [
+    "V_D1",
+    "V_E1",
+    "V_F1"
+   ]
+  },
+  {
+   "name": "FlowDEF-s2",
+   "days_usable": 10.715277777777777,
+   "units": [
+    "V_D2",
+    "V_E2",
+    "V_F2"
+   ]
+  }
+ ],
+ "unit_days": {
+  "calib_unit_days": 40.979166666666664,
+  "test_unit_days": 102.54166666666664,
+  "arl0_estimable": false
+ },
+ "thresholds": {
+  "zscore": {
+   "h": 27.089463146216016,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 6,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.0585127996749289
+  },
+  "cusum_raw": {
+   "h": 811.636581162514,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 0,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.0
+  },
+  "common": {
+   "h": 491.60061944561505,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 8,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.07801706623323854
+  },
+  "linres": {
+   "h": 835.7766923489417,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 5,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.04876066639577409
+  },
+  "kalman": {
+   "h": 875.8890424116081,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 1,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.009752133279154817
+  },
+  "pasad": {
+   "h": 5.171698415549877,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 0,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.0
+  },
+  "gpres": {
+   "h": 1556.4293282131357,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 8,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.07801706623323854
+  },
+  "gpvar": {
+   "h": 60585.172908673456,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 7,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.06826493295408372
+  },
+  "arm_peer": {
+   "h": 155051.16662477798,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 3,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.02925639983746445
+  },
+  "arm_greybox": {
+   "h": 1486.5991212619706,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 6,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.0585127996749289
+  },
+  "arm_physpeer": {
+   "h": 1554.1792367051266,
+   "calib_rate": 0.02440264361972547,
+   "heldout_alarms": 5,
+   "heldout_unit_days": 102.54166666666664,
+   "heldout_rate": 0.04876066639577409
+  }
+ },
+ "rho": {
+  "zscore|-1": {
+   "P": [
+    0.333,
+    0.333,
+    0.267,
+    0.267,
+    0.311,
+    0.311,
+    0.244,
+    0.156
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "zscore|+1": {
+   "P": [
+    0.333,
+    0.333,
+    0.333,
+    0.4,
+    0.4,
+    0.356,
+    0.311,
+    0.422
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "cusum_raw|-1": {
+   "P": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "cusum_raw|+1": {
+   "P": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "common|-1": {
+   "P": [
+    0.244,
+    0.244,
+    0.222,
+    0.2,
+    0.2,
+    0.2,
+    0.267,
+    0.333
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "common|+1": {
+   "P": [
+    0.244,
+    0.289,
+    0.311,
+    0.289,
+    0.267,
+    0.267,
+    0.267,
+    0.356
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "linres|-1": {
+   "P": [
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.2,
+    0.222
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "linres|+1": {
+   "P": [
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "kalman|-1": {
+   "P": [
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "kalman|+1": {
+   "P": [
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "pasad|-1": {
+   "P": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.089
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "pasad|+1": {
+   "P": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "gpres|-1": {
+   "P": [
+    0.178,
+    0.178,
+    0.178,
+    0.178,
+    0.178,
+    0.178,
+    0.178,
+    0.178
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "gpres|+1": {
+   "P": [
+    0.178,
+    0.178,
+    0.178,
+    0.178,
+    0.178,
+    0.178,
+    0.156,
+    0.156
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "gpvar|-1": {
+   "P": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "gpvar|+1": {
+   "P": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "arm_peer|-1": {
+   "P": [
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.133
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "arm_peer|+1": {
+   "P": [
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.067,
+    0.044
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "arm_greybox|-1": {
+   "P": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.222
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "arm_greybox|+1": {
+   "P": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "arm_physpeer|-1": {
+   "P": [
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.178,
+    0.267
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  },
+  "arm_physpeer|+1": {
+   "P": [
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156,
+    0.156
+   ],
+   "rho_star": Infinity,
+   "ci": [
+    Infinity,
+    Infinity
+   ],
+   "n_trials": 45
+  }
+ },
+ "other_attacks": [
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 0.5,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 1.0,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 2.0,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": -1.0,
+   "a2": 4.0,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 0.5,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 2.0,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "arm_physpeer",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "common",
+   "P": 0.24444444444444444,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "gpres",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "bias",
+   "a1": 1.0,
+   "a2": 4.0,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 45
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "arm_physpeer",
+   "P": 0.16666666666666666,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "common",
+   "P": 0.26666666666666666,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "gpres",
+   "P": 0.2,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "linres",
+   "P": 0.16666666666666666,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 1.0,
+   "detector": "zscore",
+   "P": 0.3333333333333333,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "arm_greybox",
+   "P": 0.2222222222222222,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "arm_peer",
+   "P": 0.07407407407407407,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "arm_physpeer",
+   "P": 0.18518518518518517,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "common",
+   "P": 0.25925925925925924,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "cusum_raw",
+   "P": 0.1111111111111111,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "gpres",
+   "P": 0.2222222222222222,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "gpvar",
+   "P": 0.4444444444444444,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "kalman",
+   "P": 0.07407407407407407,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "linres",
+   "P": 0.18518518518518517,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 1.0,
+   "a2": 7.0,
+   "detector": "zscore",
+   "P": 0.4074074074074074,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "arm_peer",
+   "P": 0.06666666666666667,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "arm_physpeer",
+   "P": 0.16666666666666666,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "common",
+   "P": 0.23333333333333334,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "gpres",
+   "P": 0.2,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "kalman",
+   "P": 0.06666666666666667,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "linres",
+   "P": 0.13333333333333333,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 1.0,
+   "detector": "zscore",
+   "P": 0.26666666666666666,
+   "n": 30
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "arm_greybox",
+   "P": 0.2222222222222222,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "arm_peer",
+   "P": 0.07407407407407407,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "arm_physpeer",
+   "P": 0.18518518518518517,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "common",
+   "P": 0.3333333333333333,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "cusum_raw",
+   "P": 0.1111111111111111,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "gpres",
+   "P": 0.2222222222222222,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "gpvar",
+   "P": 0.4444444444444444,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "kalman",
+   "P": 0.1111111111111111,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "linres",
+   "P": 0.18518518518518517,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 6.0,
+   "a2": 7.0,
+   "detector": "zscore",
+   "P": 0.4074074074074074,
+   "n": 27
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "arm_greybox",
+   "P": 0.125,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "arm_peer",
+   "P": 0.08333333333333333,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "arm_physpeer",
+   "P": 0.08333333333333333,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "common",
+   "P": 0.2916666666666667,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "gpres",
+   "P": 0.125,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "gpvar",
+   "P": 0.4166666666666667,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "kalman",
+   "P": 0.041666666666666664,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "linres",
+   "P": 0.125,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 1.0,
+   "detector": "zscore",
+   "P": 0.25,
+   "n": 24
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "arm_greybox",
+   "P": 0.14285714285714285,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "arm_peer",
+   "P": 0.09523809523809523,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "arm_physpeer",
+   "P": 0.09523809523809523,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "common",
+   "P": 0.47619047619047616,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "cusum_raw",
+   "P": 0.09523809523809523,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "gpres",
+   "P": 0.14285714285714285,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "gpvar",
+   "P": 0.47619047619047616,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "kalman",
+   "P": 0.047619047619047616,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "linres",
+   "P": 0.09523809523809523,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 21
+  },
+  {
+   "attack": "replay",
+   "a1": 24.0,
+   "a2": 7.0,
+   "detector": "zscore",
+   "P": 0.47619047619047616,
+   "n": 21
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "arm_greybox",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "arm_peer",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "arm_physpeer",
+   "P": 0.17777777777777778,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "common",
+   "P": 0.5111111111111111,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "cusum_raw",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "gpres",
+   "P": 0.2,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "gpvar",
+   "P": 0.4,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "kalman",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "linres",
+   "P": 0.15555555555555556,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "pasad",
+   "P": 0.0,
+   "n": 45
+  },
+  {
+   "attack": "stuck",
+   "a1": 0.0,
+   "a2": 0.0,
+   "detector": "zscore",
+   "P": 0.0,
+   "n": 45
+  }
+ ],
+ "replay_skipped": 111,
+ "events_alarming": {
+  "zscore": 0,
+  "cusum_raw": 0,
+  "common": 0,
+  "linres": 0,
+  "kalman": 1,
+  "pasad": 0,
+  "gpres": 0,
+  "gpvar": 0,
+  "arm_peer": 0,
+  "arm_greybox": 0,
+  "arm_physpeer": 0
+ },
+ "events_testable": 41,
+ "per_event": [
+  {
+   "event": "LoBOD",
+   "level": 0.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 0.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 0.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 100.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 100.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 100.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 200.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 200.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 200.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 300.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 300.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 300.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 400.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 400.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 400.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 500.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 500.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "LoBOD",
+   "level": 500.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 0.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 0.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 0.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 10.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 10.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 10.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 25.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 25.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 25.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 75.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 75.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 75.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 112.5,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 112.5,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 112.5,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 150.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 150.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "4NP",
+   "level": 150.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "SubInh",
+   "level": 2000.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "SubInh",
+   "level": 2000.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "SubInh",
+   "level": 2000.0,
+   "stage": 3,
+   "testable": false
+  },
+  {
+   "event": "BODInc",
+   "level": 100.0,
+   "stage": 1,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "BODInc",
+   "level": 100.0,
+   "stage": 2,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": false,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  },
+  {
+   "event": "BODInc",
+   "level": 100.0,
+   "stage": 3,
+   "testable": true,
+   "zscore": false,
+   "cusum_raw": false,
+   "common": false,
+   "linres": false,
+   "kalman": true,
+   "pasad": false,
+   "gpres": false,
+   "gpvar": false,
+   "arm_peer": false,
+   "arm_greybox": false,
+   "arm_physpeer": false
+  }
+ ],
+ "classes": {
+  "zscore": "FAIL",
+  "cusum_raw": "FAIL",
+  "common": "FAIL",
+  "linres": "FAIL",
+  "kalman": "FAIL",
+  "pasad": "FAIL",
+  "gpres": "FAIL",
+  "gpvar": "FAIL",
+  "arm_peer": "FAIL",
+  "arm_greybox": "FAIL",
+  "arm_physpeer": "FAIL"
+ },
+ "median_window_d": 6.606000000000009
+}

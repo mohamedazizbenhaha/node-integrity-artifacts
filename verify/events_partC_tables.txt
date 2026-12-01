@@ -1,0 +1,19 @@
+pairs: calibration unit-days 131.9; 3 x ARL0 rule supports ARL0 <= 44.0 d
+
+ARL0 | 3xARL0 rule | allowed calib. alarms | check: h, calib. alarms, held-out alarms / unit-days = rate (target)
+  30 | estimable (132 vs 90) | 4 | common h=535.3 cal 4 held-out 6/330=0.0182; level h=3.619 cal 3 held-out 15/330=0.0455; cycle-peak h=0.252 cal 4 held-out 27/330=0.0819 (target 0.0333)
+  40 | estimable (132 vs 120) | 3 | common h=548.7 cal 2 held-out 6/330=0.0182; level h=3.619 cal 3 held-out 15/330=0.0455; cycle-peak h=0.280 cal 3 held-out 23/330=0.0698 (target 0.0250)
+  60 | NOT estimable (132 vs 180) | 2 | common h=548.7 cal 2 held-out 6/330=0.0182; level h=3.660 cal 2 held-out 12/330=0.0364; cycle-peak h=0.290 cal 2 held-out 23/330=0.0698 (target 0.0167)
+      ARL0 60: 2 allowed alarm(s); the threshold rests on the 3 largest calibration value(s) and is not an estimate of this operating point; no rho* is measured
+  90 | NOT estimable (132 vs 270) | 1 | common h=570.1 cal 0 held-out 6/330=0.0182; level h=3.754 cal 1 held-out 11/330=0.0334; cycle-peak h=0.342 cal 1 held-out 17/330=0.0516 (target 0.0111)
+      ARL0 90: 1 allowed alarm(s); the threshold rests on the 2 largest calibration value(s) and is not an estimate of this operating point; no rho* is measured
+ 365 | NOT estimable (132 vs 1095) | 0 | common h=570.1 cal 0 held-out 6/330=0.0182; level h=4.159 cal 0 held-out 8/330=0.0243; cycle-peak h=0.374 cal 0 held-out 15/330=0.0455 (target 0.0027)
+      ARL0 365: 0 allowed alarm(s); the threshold rests on the 1 largest calibration value(s) and is not an estimate of this operating point; no rho* is measured
+
+rho* (scaling form, downward, fine grid, 9 onsets, pair-level, 14-day window) at the estimable ARL0 values
+  ARL0  30 common     rho* 26.2 delta (bootstrap over segments 17.5-30.0); margin vs 10 % 16.48, vs 50 % 3.30
+  ARL0  30 level      rho* 17.3 delta (bootstrap over segments 15.7-21.1); margin vs 10 % 10.92, vs 50 % 2.18
+  ARL0  30 cycle-peak rho* 9.4 delta (bootstrap over segments 0.2-10.8); margin vs 10 % 5.94, vs 50 % 1.19
+  ARL0  40 common     rho* 26.2 delta (bootstrap over segments 17.6-30.0); margin vs 10 % 16.48, vs 50 % 3.30
+  ARL0  40 level      rho* 17.3 delta (bootstrap over segments 15.7-21.1); margin vs 10 % 10.92, vs 50 % 2.18
+  ARL0  40 cycle-peak rho* 10.0 delta (bootstrap over segments 0.2-11.2); margin vs 10 % 6.30, vs 50 % 1.26
