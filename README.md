@@ -8,7 +8,7 @@ parts that can be used independently.
 |---|---|
 | `fw/` | Firmware-in-the-loop harness: the node's firmware compiled on a PC with models below it (serial bus, I2C converter, MQTT client, clock), fed forged inputs, recording what the firmware publishes. Outputs in `fw/out/`. |
 | `sim/` | Simulator of four MFC reactors in one vessel, the attacks, the detectors and the learned arms; `sim/out/` holds the small result files (JSON). |
-| `verify/` | Declared re-runs, independent re-implementation of the main checks, and the tables built from their records. |
+| `verify/` | Declared re-runs, second implementation of the main checks, written from the same protocol, and the tables built from their records. |
 | `analysis/` | Scripts that turn the raw public MFC data into the processed 10-minute series in `data/processed/`. |
 | `data/` | Processed series and event tables (derived from public CC BY 4.0 data, see `data/README.md`), a checksum list and checker for the raw files. |
 
